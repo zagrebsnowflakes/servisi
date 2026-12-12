@@ -20,6 +20,10 @@ service cloud.firestore {
       allow read: if smijeCitati();
       allow write: if admin();
     }
+    // Registar članova (osobni podaci) – samo administratori
+    match /registar/{id} {
+      allow read, write: if admin();
+    }
     match /dol/{id} {
       allow read: if smijeCitati();
       allow delete: if admin();

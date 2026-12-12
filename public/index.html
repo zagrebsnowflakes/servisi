@@ -118,7 +118,9 @@ $("logout").onclick=()=>signOut(auth);
 // Usluge portala: svaka je jedan gumb. Nova usluga = novi redak ovdje.
 const USLUGE=[
   {naziv:"Potvrda dolaska na skupštinu",opis:"18. prosinca 2026. u 19:00 – po ekipama",href:"/skupstina.html",
-   ikona:'<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/>'}
+   ikona:'<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/>'},
+  {naziv:"Registar aktivnih članova",opis:"Podaci o članicama i roditeljima – samo administratori",href:"/registar.html",admin:true,
+   ikona:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>'}
 ];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 $("svcs").addEventListener("click",e=>{const b=e.target.closest("[data-href]");if(b)location.href=b.dataset.href});
@@ -131,11 +133,12 @@ onAuthStateChanged(auth,async u=>{
   let ov=null;
   try{const s=await getDoc(doc(fs,"ovlasti",mail));if(s.exists())ov=s.data()}catch(e){}
   const ok=!!ov||ADMINI.includes(mail);
+  const isAdm=ADMINI.includes(mail)||(ov&&ov.uloga==="admin");
   const ime=(ov&&ov.ime)||(u.displayName||"").trim();
   const poz=ov&&ov.rod==="m"?"Dobrodošao":ov&&ov.rod==="z"?"Dobrodošla":"Dobrodošli";
   $("hi").textContent=ime?poz+", "+ime+"!":poz+"!";
   $("noacc").hidden=ok;$("pickl").hidden=!ok;
-  $("svcs").innerHTML=ok?USLUGE.map(x=>`<button class="svcb" type="button" data-href="${esc(x.href)}"><i><svg viewBox="0 0 24 24" fill="none" stroke="#e6f2fa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${x.ikona}</svg></i><span><b>${esc(x.naziv)}</b><small>${esc(x.opis)}</small></span><em>→</em></button>`).join(""):"";
+  $("svcs").innerHTML=ok?USLUGE.filter(x=>!x.admin||isAdm).map(x=>`<button class="svcb" type="button" data-href="${esc(x.href)}"><i><svg viewBox="0 0 24 24" fill="none" stroke="#e6f2fa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${x.ikona}</svg></i><span><b>${esc(x.naziv)}</b><small>${esc(x.opis)}</small></span><em>→</em></button>`).join(""):"";
 });
 </script>
 </body></html>

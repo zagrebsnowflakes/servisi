@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="hr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Registar aktivnih članova – KSK Zagrebačke pahuljice</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f9fd;--card:#fff;--ink:#0b2e59;--mut:#4d6683;--line:#d3e3f1;--blue:#2f7fd1;--sky:#6fb0ff;--ice:#e6f2fa;--hot:#ff5a5f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Lexend,Inter,sans-serif;text-wrap:balance;margin:0}
+.band{padding:clamp(20px,4vw,40px) max(4vw,16px)}.wrap{max-width:1200px;margin:0 auto}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+[hidden]{display:none!important}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px max(4vw,16px);background:#0b2e59;color:#fff;border-bottom:1px solid #1c4577}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff}
+.brand img{height:48px;width:auto;max-width:120px;object-fit:contain;background:#fff;border-radius:12px;padding:5px;flex:none}
+.brand span{font-family:Lexend;font-weight:500;font-size:17px;line-height:1.15}
+.user{display:flex;align-items:center;gap:10px;font-size:14px;color:#c9dcf0}
+.user img{width:30px;height:30px;border-radius:50%;flex:none}
+.user span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:32vw}
+.user button{flex:none;background:none;border:1px solid #3b6aa3;color:#e6f2fa;border-radius:999px;padding:6px 14px;min-height:36px}
+@media(max-width:600px){.topbar{flex-wrap:wrap;row-gap:10px}.brand span{font-size:14px}.brand img{height:40px}.user{width:100%;gap:8px}.user img{width:24px;height:24px}.user span{flex:1;max-width:none;font-size:13px}}
+.head{background:#0b2e59;color:#e6f2fa}
+.back{display:inline-block;color:#b9d3ee;text-decoration:none;font-size:14px;margin-bottom:12px}.back:hover{color:#fff}
+.head h1{font-size:clamp(28px,5vw,40px);line-height:1.05}
+#st{font-size:14px;color:#b9d3ee;margin-top:10px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.tools input[type=search],.tools select{padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;font-size:16px}
+.tools input[type=search]{flex:1 1 260px}
+.cnt{font-size:14px;color:var(--mut);margin-inline-start:auto}
+.btn{min-height:44px;padding:8px 18px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-weight:600;font-size:15px}
+.btn.pri{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tbl{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{position:sticky;top:0;background:var(--ice);font-size:13px;color:var(--mut);font-weight:600;cursor:pointer;white-space:nowrap;user-select:none}
+th[aria-sort]::after{content:" ↕";opacity:.4}th[aria-sort=ascending]::after{content:" ↑";opacity:1}th[aria-sort=descending]::after{content:" ↓";opacity:1}
+tbody tr{cursor:pointer}tbody tr:hover{background:#f0f7fd}
+td.nw{white-space:nowrap}.nm{font-weight:600}
+.pill{display:inline-block;font-size:12px;background:var(--ice);border-radius:999px;padding:1px 8px;margin:1px 2px 1px 0;white-space:nowrap}
+.sub{display:block;color:var(--mut);font-size:13px}
+a{color:var(--blue)}
+@media(max-width:760px){
+  thead{display:none}table,tbody,tr,td{display:block}tr{padding:10px 12px;border-bottom:1px solid var(--line)}td{border:0;padding:2px 0}
+  td[data-l]::before{content:attr(data-l)": ";color:var(--mut);font-size:12px}td.hm{display:none}}
+dialog{border:0;border-radius:16px;padding:0;width:min(640px,94vw);max-height:90vh;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(7,29,58,.55)}
+.dh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:20px 22px 8px}
+.dh h2{font-size:24px}.dh button{border:0;background:none;font-size:28px;line-height:1;color:var(--mut);width:44px;height:44px}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;margin:0;padding:8px 22px 22px;font-size:15px}
+dt{color:var(--mut)}dd{margin:0;overflow-wrap:anywhere}
+dl h3{grid-column:1/-1;font-family:Lexend;font-size:15px;margin:12px 0 0;color:var(--blue)}
+@media(max-width:520px){dl{grid-template-columns:1fr}dt{margin-top:6px}}
+.adm{margin-top:28px;padding:18px;border:1px dashed var(--line);border-radius:14px;background:#fff}
+.adm h2{font-size:18px;margin-bottom:6px}.hint{color:var(--mut);font-size:14px;margin:0 0 12px}
+.row2{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.deny{padding:40px 20px;text-align:center;color:var(--mut);font-size:17px}
+</style></head><body>
+
+<div class="topbar">
+<a class="brand" href="/"><img src="https://ksk-zagrebacke-pahuljice.hr/images/Zagrebacke-pahuljice-logo.png" alt=""><span>KSK Zagrebačke pahuljice</span></a>
+<div class="user" id="who" hidden><img id="ava" alt="" hidden><span id="me"></span><button id="logout" type="button">Odjava</button></div>
+</div>
+<header class="band head"><div class="wrap">
+<a class="back" href="/">← Sve usluge</a>
+<h1>Registar aktivnih članova</h1>
+<div id="st">Učitavanje…</div>
+</div></header>
+
+<main class="band" id="main" hidden><div class="wrap">
+<div class="tools">
+<input type="search" id="q" placeholder="Traži: ime, prezime, OIB, roditelj, e-mail, mobitel…" autocomplete="off">
+<select id="fe"><option value="">Sve ekipe</option></select>
+<select id="fa"><option value="">Svi uzrasti</option><option value="1">Punoljetni</option><option value="0">Maloljetni</option></select>
+<span class="cnt" id="cnt"></span>
+</div>
+<div class="tbl"><table>
+<thead><tr><th data-k="sifra" aria-sort="none">Šifra</th><th data-k="prezime" aria-sort="ascending">Prezime i ime</th><th data-k="ekipe" aria-sort="none">Ekipa</th><th data-k="dob" aria-sort="none">Datum rođenja</th><th data-k="oib" aria-sort="none">OIB</th><th data-k="majka" aria-sort="none">Majka</th><th data-k="otac" aria-sort="none">Otac</th></tr></thead>
+<tbody id="tb"></tbody></table></div>
+
+<section class="adm">
+<h2>Učitavanje i izvoz</h2>
+<p class="hint">Učitajte registar.json (napravljen iz REGISTAR ČLANOVA.xlsx; ne objavljuje se na webu). Postojeći zapisi s istom šifrom bit će prepisani.</p>
+<div class="row2"><input type="file" id="imp" accept=".json,application/json"><button class="btn" id="csv">Preuzmi CSV</button><span class="hint" id="msg" style="margin:0"></span></div>
+</section>
+</div></main>
+
+<main class="band" id="deny" hidden><div class="wrap"><div class="deny">Registar članova dostupan je samo administratorima kluba.</div></div></main>
+
+<dialog id="dlg"><div class="dh"><div><h2 id="dn"></h2><span class="sub" id="ds"></span></div><button id="dx" aria-label="Zatvori">×</button></div><dl id="dd"></dl></dialog>
+
+<script type="module">
+import { firebaseConfig, ADMINI } from "./firebase-config.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import { getFirestore, collection, doc, getDoc, onSnapshot, writeBatch } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+const TEAMS=["Seniorke","Juniorke","Mlađe juniorke","Kadetkinje A","Kadetkinje B","Kadetkinje C","Sinkro škola","Mixed age"];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const col=new Intl.Collator("hr",{sensitivity:"base",numeric:true});
+const norm=s=>String(s??"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/đ/g,"d");
+const st=$("st");
+const app=initializeApp(firebaseConfig), auth=getAuth(app), fs=getFirestore(app);
+let rows=[], sortK="prezime", sortD=1, unsub=null;
+
+$("fe").innerHTML+=TEAMS.map(t=>`<option>${esc(t)}</option>`).join("");
+$("logout").onclick=()=>signOut(auth);
+
+// datum "dd.mm.gggg." -> Date
+const pd=s=>{const m=/^(\d{1,2})\.(\d{1,2})\.(\d{4})/.exec(s||"");return m?new Date(+m[3],+m[2]-1,+m[1]):null};
+const age=s=>{const d=pd(s);if(!d)return null;const t=new Date();let a=t.getFullYear()-d.getFullYear();if(t<new Date(t.getFullYear(),d.getMonth(),d.getDate()))a--;return a};
+const tel=n=>n?`<a href="tel:${esc(String(n).replace(/[^\d+]/g,""))}">${esc(n)}</a>`:"";
+const mail=e=>e?`<a href="mailto:${esc(e)}">${esc(e)}</a>`:"";
+const par=(n,m,e)=>n||m||e?`${esc(n)}${m?`<span class="sub">${tel(m)}</span>`:""}${e?`<span class="sub">${mail(e)}</span>`:""}`:"";
+
+onAuthStateChanged(auth,async u=>{
+  if(unsub){unsub();unsub=null}
+  if(!u){location.replace("/");return}
+  const em=u.email.toLowerCase();
+  $("who").hidden=false;$("me").textContent=em;
+  if(u.photoURL){$("ava").src=u.photoURL;$("ava").referrerPolicy="no-referrer";$("ava").hidden=false}
+  let admin=ADMINI.includes(em);
+  if(!admin){try{const s=await getDoc(doc(fs,"ovlasti",em));admin=s.exists()&&s.data().uloga==="admin"}catch(e){}}
+  if(!admin){$("deny").hidden=false;$("main").hidden=true;st.textContent="";return}
+  $("main").hidden=false;$("deny").hidden=true;
+  const t=setTimeout(()=>{if(!rows.length)st.textContent="Registar se ne učitava – provjerite vezu i osvježite stranicu."},10000);
+  unsub=onSnapshot(collection(fs,"registar"),s=>{
+    clearTimeout(t);
+    rows=s.docs.map(d=>({id:d.id,...d.data()}));
+    st.textContent=rows.length?`Aktivnih članova u registru: ${rows.length}.`:"Registar je prazan – učitajte registar.json na dnu stranice.";
+    render();
+  },e=>{clearTimeout(t);st.textContent="Registar nije moguće učitati ("+e.code+")."});
+});
+
+function filtered(){
+  const q=norm($("q").value.trim()),fe=$("fe").value,fa=$("fa").value;
+  return rows.filter(r=>{
+    if(fe&&!(r.ekipe||[]).includes(fe))return false;
+    if(fa){const a=age(r.datumRodjenja);if(a===null||(fa==="1")!==(a>=18))return false}
+    if(!q)return true;
+    return norm([r.prezime,r.ime,r.oib,r.sifra,r.majka,r.otac,r.majkaEmail,r.otacEmail,r.email,r.majkaMob,r.otacMob,r.mob,r.adresa,r.mjesto].join(" ")).includes(q)
+      ||[r.majkaMob,r.otacMob,r.mob].some(m=>m&&q.replace(/\D/g,"").length>=4&&String(m).replace(/\D/g,"").includes(q.replace(/\D/g,"")));
+  });
+}
+function key(r,k){
+  if(k==="prezime")return (r.prezime||"")+" "+(r.ime||"");
+  if(k==="dob"){const d=pd(r.datumRodjenja);return d?d.getTime():0}
+  if(k==="ekipe")return (r.ekipe||[]).join(",");
+  return r[k]??"";
+}
+function render(){
+  const list=filtered().sort((a,b)=>{const x=key(a,sortK),y=key(b,sortK);return (typeof x==="number"?x-y:col.compare(String(x),String(y)))*sortD});
+  $("cnt").textContent=`Prikazano ${list.length} od ${rows.length}`;
+  $("tb").innerHTML=list.map(r=>{const a=age(r.datumRodjenja);return `<tr data-id="${esc(r.id)}">
+    <td class="nw hm" data-l="Šifra">${esc(r.sifra)}</td>
+    <td><span class="nm">${esc(r.prezime)} ${esc(r.ime)}</span></td>
+    <td data-l="Ekipa">${(r.ekipe||[]).map(e=>`<span class="pill">${esc(e)}</span>`).join("")}</td>
+    <td class="nw" data-l="Rođena">${esc(r.datumRodjenja)}${a!==null?` <span class="sub" style="display:inline">(${a})</span>`:""}</td>
+    <td class="nw hm" data-l="OIB">${esc(r.oib)}</td>
+    <td data-l="Majka">${par(r.majka,r.majkaMob,r.majkaEmail)}</td>
+    <td data-l="Otac">${par(r.otac,r.otacMob,r.otacEmail)}</td></tr>`}).join("")||`<tr><td colspan="7" style="padding:24px;text-align:center;color:var(--mut)">Nema rezultata.</td></tr>`;
+  document.querySelectorAll("th[data-k]").forEach(th=>th.setAttribute("aria-sort",th.dataset.k===sortK?(sortD>0?"ascending":"descending"):"none"));
+}
+$("q").addEventListener("input",render);$("fe").onchange=render;$("fa").onchange=render;
+document.querySelector("thead").onclick=e=>{const th=e.target.closest("th[data-k]");if(!th)return;if(sortK===th.dataset.k)sortD=-sortD;else{sortK=th.dataset.k;sortD=1}render()};
+$("tb").onclick=e=>{
+  if(e.target.closest("a"))return;
+  const tr=e.target.closest("tr[data-id]");if(!tr)return;const r=rows.find(x=>x.id===tr.dataset.id);if(!r)return;
+  const a=age(r.datumRodjenja);
+  $("dn").textContent=`${r.prezime} ${r.ime}`;
+  $("ds").textContent=`Šifra ${r.sifra} · ${(r.ekipe||[]).join(", ")||"bez ekipe"} · ${r.kategorija||""} ${r.status||""}`;
+  const f=(l,v)=>v?`<dt>${esc(l)}</dt><dd>${v}</dd>`:"";
+  $("dd").innerHTML=`<h3>Članica</h3>`+f("Datum rođenja",esc(r.datumRodjenja)+(a!==null?` (${a} god.)`:""))+f("OIB",esc(r.oib))+f("Član od",esc(r.datumPristupanja))
+    +f("Adresa",esc([r.adresa,[r.postanskiBroj,r.mjesto].filter(Boolean).join(" ")].filter(Boolean).join(", ")))+f("Mobitel",tel(r.mob))+f("E-mail",mail(r.email))
+    +(r.majka||r.majkaMob||r.majkaEmail?`<h3>Majka</h3>`+f("Ime i prezime",esc(r.majka))+f("Mobitel",tel(r.majkaMob))+f("E-mail",mail(r.majkaEmail)):"")
+    +(r.otac||r.otacMob||r.otacEmail?`<h3>Otac</h3>`+f("Ime i prezime",esc(r.otac))+f("Mobitel",tel(r.otacMob))+f("E-mail",mail(r.otacEmail)):"");
+  $("dlg").showModal();
+};
+$("dx").onclick=()=>$("dlg").close();
+$("dlg").addEventListener("click",e=>{if(e.target===$("dlg"))$("dlg").close()});
+
+const FIELDS=["sifra","kategorija","status","prezime","ime","datumRodjenja","oib","datumPristupanja","adresa","postanskiBroj","mjesto","majka","majkaMob","majkaEmail","otac","otacMob","otacEmail","mob","email","ekipe"];
+$("imp").onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;
+  try{
+    const arr=JSON.parse(await f.text());if(!Array.isArray(arr))throw new Error("datoteka nije popis");
+    let n=0,b=writeBatch(fs),k=0;
+    for(const r of arr){
+      if(!r.id||!r.prezime)continue;
+      const o={};for(const x of FIELDS)o[x]=x==="ekipe"?(Array.isArray(r.ekipe)?r.ekipe.map(String):[]):String(r[x]??"");
+      b.set(doc(fs,"registar",String(r.id)),o);n++;k++;
+      if(k===400){await b.commit();b=writeBatch(fs);k=0}
+    }
+    if(k)await b.commit();
+    $("msg").textContent=`Učitano ${n} članova.`;
+  }catch(err){$("msg").textContent="Učitavanje nije uspjelo: "+(err.code||err.message)}
+  e.target.value="";
+};
+$("csv").onclick=()=>{
+  const q=s=>`"${String(s??"").replace(/"/g,'""')}"`;
+  const H=["Šifra","Prezime","Ime","Ekipe","Datum rođenja","OIB","Član od","Adresa","Poštanski broj","Mjesto","Majka","Mobitel majka","E-mail majka","Otac","Mobitel otac","E-mail otac","Mobitel","E-mail"];
+  const L=[H.map(q).join(";")].concat(filtered().map(r=>[r.sifra,r.prezime,r.ime,(r.ekipe||[]).join(", "),r.datumRodjenja,r.oib,r.datumPristupanja,r.adresa,r.postanskiBroj,r.mjesto,r.majka,r.majkaMob,r.majkaEmail,r.otac,r.otacMob,r.otacEmail,r.mob,r.email].map(q).join(";")));
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿"+L.join("\r\n")],{type:"text/csv;charset=utf-8"}));a.download="registar-aktivnih-clanova.csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+};
+</script>
+</body></html>

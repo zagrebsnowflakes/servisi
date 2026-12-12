@@ -3,3 +3,5 @@ seed.json
 *.xlsx
 .firebase/
 node_modules/
+registar*.json
+*.csv

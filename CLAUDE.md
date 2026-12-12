@@ -12,7 +12,7 @@ Vlasnik: Krešimir Vidović, tajnik kluba (kresimir.vidovic@ksk-zagrebacke-pahul
 
 ## Struktura
 - `public/index.html` – početna: samo logo (s ksk-zagrebacke-pahuljice.hr, na bijeloj podlozi), naslov „Klupski portal elektroničkih usluga”, boje kluba i prijava Google računom; nakon prijave pločice servisa.
-- `public/skupstina.html` – potvrda dolaska na skupštinu po ekipama (kvačica + dodatne osobe), administracija (ovlasti, učitavanje članova, CSV izvoz).
+- `public/skupstina.html` – potvrda dolaska na skupštinu po ekipama (kvačica / ne dolazi + dodatne osobe), administracija (ovlasti, učitavanje članova, CSV izvoz). Povjerenica vidi samo svoje ekipe; zbroj po ekipama i ukupno vide samo administratori (skriveno u sučelju – pravila baze još dopuštaju čitanje svima s ovlašću).
 - `public/firebase-config.js` – firebaseConfig i `ADMINI` (mora odgovarati funkciji `ADMINI()` u `firestore.rules`).
 - `firestore.rules` – pristup samo računima iz kolekcije `ovlasti`.
 

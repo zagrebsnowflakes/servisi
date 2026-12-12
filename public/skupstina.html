@@ -172,7 +172,9 @@ $("admbtn").onclick=()=>{$("adm").hidden=!$("adm").hidden;if(!$("adm").hidden)$(
 
 function show(logged,ok){
   $("login").hidden=logged;$("who").hidden=!logged;
-  for(const id of["lead","main","sumb","footb"])$(id).hidden=!ok;
+  for(const id of["lead","main"])$(id).hidden=!ok;
+  // Zbirni pregled (sve ekipe, ukupno) vide samo administratori
+  for(const id of["sumb","footb"])$(id).hidden=!ok||!isAdmin;
   if(!ok)$("adm").hidden=true;
 }
 onAuthStateChanged(auth,u=>{
@@ -220,7 +222,10 @@ function counts(){
 function render(){
   if(!user||!members.length&&!isAdmin)return;
   const c=counts();
-  const groups=ALL.filter(g=>c[g].n||isAdmin);
+  // Povjerenica vidi samo svoje ekipe; administrator sve
+  const groups=isAdmin?ALL:ALL.filter(g=>mine.includes(g)&&c[g].n);
+  if(cur&&!groups.includes(cur))cur=null;
+  if(!isAdmin)$("sumb").hidden=$("footb").hidden=true;
   $("chips").innerHTML=groups.map(t=>`<button class="chip${isAdmin||mine.includes(t)?"":" ro"}" aria-pressed="${t===cur}" data-t="${esc(t)}">${esc(t)}<b>${c[t].d}</b></button>`).join("");
   const uniq=members.filter(m=>m.glas&&on(m.id)).length;
   const all=ppl(members.map(m=>m.id));
@@ -244,7 +249,7 @@ function renderPanel(c){
   const ed=isAdmin||mine.includes(cur);
   const list=inG(cur).map(m=>{
     if(m.vrsta!=="redovni")return row(m,m.napomena||"",ed);
-    const also=m.ekipe.filter(t=>t!==cur);
+    const also=isAdmin?m.ekipe.filter(t=>t!==cur):[];
     return row(m,(m.punoljetna?"punoljetna – glasuje osobno":"glasuje roditelj")+(also.length?" · i u ekipi "+also.join(", "):""),ed)});
   p.innerHTML=`<div class="teamhead"><h2>${esc(cur)}</h2><span class="n">${c[cur].d} dolazi · ${c[cur].no} ne dolazi · ${c[cur].n-c[cur].d-c[cur].no} bez odgovora · ${c[cur].p} osoba</span></div>${ed?"":`<p class="hint">Ovu skupinu možete samo pregledavati.</p>`}<ul class="list">${list.join("")||`<li class="empty">Nema članova u ovoj skupini.</li>`}</ul><div class="done"><button id="close">Gotovo – zatvori popis</button></div>`;
 }

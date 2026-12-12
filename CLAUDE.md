@@ -1,0 +1,32 @@
+# Klupski servisi – KSK Zagrebačke pahuljice
+
+Portal za članove, povjerenice ekipa i Izvršni odbor kluba sinkroniziranog klizanja.
+Vlasnik: Krešimir Vidović, tajnik kluba (kresimir.vidovic@ksk-zagrebacke-pahuljice.hr). Komunikacija i sav tekst na stranicama: hrvatski.
+
+## Adrese i objava
+- https://zagrebsnowflakes.web.app (glavna) i https://pahuljice-4c640.web.app – ista mapa `public/`.
+- Firebase projekt `pahuljice-4c640` (plan Spark, bez kartice).
+- Svaki push na `main` → GitHub Actions (`.github/workflows/firebase-hosting-merge.yml`) objavljuje hosting **i** `firestore.rules`.
+  Prijava bez ključa (Workload Identity Federation: pool `github`, provider `servisi`, SA `github-deploy@pahuljice-4c640.iam.gserviceaccount.com`). Ključevi servisnih računa zabranjeni su pravilom organizacije – ne predlagati ih.
+- Nema build koraka: čisti HTML/CSS/JS moduli, Firebase SDK s `https://www.gstatic.com/firebasejs/13.4.0/`.
+
+## Struktura
+- `public/index.html` – početna: izgled kao ksk-zagrebacke-pahuljice.hr (logo i fotografije učitava izravno s tog weba), prijava Google računom, pločice servisa nakon prijave.
+- `public/skupstina.html` – potvrda dolaska na skupštinu po ekipama (kvačica + dodatne osobe), administracija (ovlasti, učitavanje članova, CSV izvoz).
+- `public/firebase-config.js` – firebaseConfig i `ADMINI` (mora odgovarati funkciji `ADMINI()` u `firestore.rules`).
+- `firestore.rules` – pristup samo računima iz kolekcije `ovlasti`.
+
+## Firestore
+- `ovlasti/{email malim slovima}`: `{uloga: "admin"|"povjerenica", ekipe: [..]}`
+- `clanovi/{id}`: `{ime, ekipe[], vrsta: "redovni"|"počasni"|"podupirući", glas: bool, punoljetna?, napomena?}` – id `kNNN` = šifra iz REGISTRA, `pNN` počasni, `sNN` podupirući.
+- `dol/{id člana}`: `{d: bool, x: 0–20, tko, kad}` – povjerenica piše samo za članove svojih ekipa.
+
+## Pravila koja se ne krše
+- **Osobni podaci ne idu u repozitorij** (repo nije javan, ali svejedno): `seed.json`, xlsx registri i slično su u `.gitignore`. Imena članova žive samo u Firestoreu.
+- Ekipe: Seniorke, Juniorke, Mlađe juniorke, Kadetkinje A, Kadetkinje B, Kadetkinje C, Sinkro škola, Mixed age; uz to skupine Počasni i Podupirući.
+- Pravo glasa (Statut 2024., čl. 15, 20, 25): redoviti aktivni, počasni i podupirući; za maloljetne glasuje roditelj; podupirući glasuje „po jednoj osnovi” (ako zastupa maloljetnu kćer, nema zaseban glas).
+- Klub ima predsjednicu (ženski rod).
+- Dizajn: led `#e6f2fa`, duboka plava `#0b2e59`, plava `#2f7fd1`, svijetla `#6fb0ff`; fontovi Lexend (naslovi) + Inter; mobilni prikaz mora raditi (povjerenice uglavnom s mobitela).
+
+## Novi servis
+Nova stranica u `public/` (kopirati obrazac prijave/ovlasti iz `skupstina.html`), pločica `.svc` na `index.html`, po potrebi nova kolekcija + pravila u `firestore.rules`. Nakon pusha provjeriti zelenu kvačicu u Actions.

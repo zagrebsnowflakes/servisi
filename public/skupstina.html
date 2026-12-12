@@ -42,6 +42,12 @@ h2{font-size:24px;margin:0 0 4px;line-height:1.15}
 .tick{display:flex;align-items:center;gap:12px;flex:1;min-height:48px;background:none;border:0;text-align:start;padding:4px 8px;border-radius:10px}
 .tick:disabled{cursor:default}
 .box{flex:none;width:30px;height:30px;border-radius:8px;border:2px solid var(--line);display:grid;place-items:center;transition:background .15s}
+.nob{flex:none;min-height:40px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--line);background:none;font-size:14px;color:var(--mut);cursor:pointer}
+.nob:hover:not(:disabled){border-color:var(--hot);color:var(--hot)}
+.nob[aria-pressed=true]{background:var(--hot);border-color:var(--hot);color:#fff;font-weight:600}
+.nob:disabled{cursor:default;opacity:.6}
+.row.no .nm{color:var(--mut);text-decoration:line-through;text-decoration-color:var(--hot)}
+.row.no .tag{color:var(--hot)}
 .on .box{background:var(--ok);border-color:var(--ok)}.on .box::after{content:"";width:12px;height:7px;border:3px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-2px)}
 .nm{font-weight:500}.tag{font-size:13px;color:var(--mut);display:block}
 .empty{padding:22px;color:var(--mut);text-align:center}
@@ -55,7 +61,7 @@ h2{font-size:24px;margin:0 0 4px;line-height:1.15}
 .done{display:flex;justify-content:center;margin-top:18px}
 .done button,.btn{min-height:48px;padding:10px 26px;border:0;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:600;font-size:16px}
 .btn.sec{background:none;color:var(--ink);border:1.5px solid var(--line)}
-@media(max-width:520px){.row{flex-wrap:wrap}.step{margin-inline-start:48px;margin-bottom:6px}}
+@media(max-width:520px){.row{flex-wrap:wrap}.tick{flex:1 1 210px}.step,.nob{margin-inline-start:48px;margin-bottom:6px}}
 .sum{background:light-dark(#e6f2fa,#0c2242)}
 table{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden}
 th,td{padding:10px 14px;border-bottom:1px solid var(--line);text-align:left}
@@ -87,7 +93,7 @@ tfoot td{font-weight:700;border-bottom:0}
 <a class="back" href="/">← Sve usluge</a>
 <h1>Skupština – tko dolazi</h1>
 <p>Petak, 18. prosinca 2026. u 19:00</p>
-<p class="lead" id="lead" hidden>Najprije odaberite svoju ekipu. Zatim kvačicom označite klizačice za koje netko dolazi, a s + i − upišite koliko još osoba dolazi s njom (npr. drugi roditelj).</p>
+<p class="lead" id="lead" hidden>Najprije odaberite svoju ekipu. Zatim kvačicom označite klizačice za koje netko dolazi, a s + i − upišite koliko još osoba dolazi s njom (npr. drugi roditelj). Ako je javljeno da nitko neće doći, kliknite „Ne dolazi”.</p>
 <button class="gbtn" id="login" hidden style="display:none"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.9 6.2C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 6.9-10.3 6.9-17.7z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.2C.9 16.5 0 20.1 0 24s.9 7.5 2.6 10.9l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.1 1.4-4.9 2.3-8.2 2.3-6.3 0-11.6-4.2-13.5-10l-7.9 6.2C6.6 42.6 14.6 48 24 48z"/></svg>Prijava Google računom</button>
 <div id="st">Učitavanje…</div>
 </div></header>
@@ -120,7 +126,7 @@ tfoot td{font-weight:700;border-bottom:0}
 <section class="band sum" id="sumb" hidden><div class="wrap">
 <h2>Zbroj po ekipama</h2>
 <p class="hint">Uživo, za sve prijavljene. „Osoba” = označeni + dodatne osobe.</p>
-<div class="scroll"><table><thead><tr><th>Ekipa</th><th class="r">Na popisu</th><th class="r">Dolazi (glasova)</th><th class="r">Osoba</th></tr></thead><tbody id="sb"></tbody><tfoot><tr><td>Ukupno</td><td class="r" id="sn"></td><td class="r" id="sd"></td><td class="r" id="sp"></td></tr></tfoot></table></div>
+<div class="scroll"><table><thead><tr><th>Ekipa</th><th class="r">Na popisu</th><th class="r">Dolazi (glasova)</th><th class="r">Ne dolazi</th><th class="r">Osoba</th></tr></thead><tbody id="sb"></tbody><tfoot><tr><td>Ukupno</td><td class="r" id="sn"></td><td class="r" id="sd"></td><td class="r" id="sno"></td><td class="r" id="sp"></td></tr></tfoot></table></div>
 <p class="note" id="un"></p>
 <p class="note">S pravom glasa: 148 redovitih članica (za maloljetne glasuje roditelj), 12 počasnih i 2 podupiruća člana = 162. Ostalih 13 podupirućih članova glasuje kao roditelji maloljetnih kćeri pa se njihov dolazak ne broji kao dodatni glas.</p>
 </div></section>
@@ -151,6 +157,7 @@ const auth=getAuth(app), fs=getFirestore(app);
 let user=null, isAdmin=false, mine=[], members=[], dol={}, acc=[], cur=null, saved="", unsub=[];
 
 const on=id=>!!(dol[id]&&dol[id].d);
+const no=id=>!on(id)&&!!(dol[id]&&dol[id].n);
 const ex=id=>on(id)?Math.max(0,Math.min(20,dol[id].x|0)):0;
 const ppl=ids=>ids.filter(on).length+ids.reduce((a,i)=>a+ex(i),0);
 const canEdit=m=>isAdmin||m.ekipe.some(e=>mine.includes(e));
@@ -198,7 +205,7 @@ function startData(t){
     render();
   },e=>{st.textContent="Popis nije moguće učitati ("+e.code+")."}));
   unsub.push(onSnapshot(collection(fs,"dol"),s=>{
-    const n={};for(const d of s.docs){const v=d.data();n[d.id]={d:!!v.d,x:v.x|0}}
+    const n={};for(const d of s.docs){const v=d.data();n[d.id]={d:!!v.d,x:v.x|0,n:!!v.n}}
     for(const k in pend)if(dol[k])n[k]=dol[k];
     dol=n;render();
   }));
@@ -207,7 +214,7 @@ function startData(t){
 
 function counts(){
   const c={};
-  for(const g of ALL){const m=inG(g),ids=m.map(x=>x.id);c[g]={n:m.length,d:ids.filter(on).length,v:m.filter(x=>x.glas&&on(x.id)).length,p:ppl(ids)}}
+  for(const g of ALL){const m=inG(g),ids=m.map(x=>x.id);c[g]={n:m.length,d:ids.filter(on).length,no:ids.filter(no).length,v:m.filter(x=>x.glas&&on(x.id)).length,p:ppl(ids)}}
   return c;
 }
 function render(){
@@ -218,16 +225,18 @@ function render(){
   const uniq=members.filter(m=>m.glas&&on(m.id)).length;
   const all=ppl(members.map(m=>m.id));
   $("tot").textContent=uniq;$("max").textContent=MAXV;$("totbar").style.width=Math.min(100,uniq/MAXV*100)+"%";$("ppl").textContent=all;
-  $("sb").innerHTML=ALL.map(t=>`<tr><td>${esc(t)}</td><td class="r">${c[t].n}</td><td class="r">${c[t].v===c[t].d?c[t].d:c[t].d+" ("+c[t].v+" glas.)"}</td><td class="r">${c[t].p}</td></tr>`).join("");
-  $("sn").textContent=members.length;$("sd").textContent=uniq;$("sp").textContent=all;
+  $("sb").innerHTML=ALL.map(t=>`<tr><td>${esc(t)}</td><td class="r">${c[t].n}</td><td class="r">${c[t].v===c[t].d?c[t].d:c[t].d+" ("+c[t].v+" glas.)"}</td><td class="r">${c[t].no}</td><td class="r">${c[t].p}</td></tr>`).join("");
+  $("sn").textContent=members.length;$("sd").textContent=uniq;$("sno").textContent=members.filter(m=>no(m.id)).length;$("sp").textContent=all;
   const two=members.filter(m=>m.ekipe.length>1);
   $("un").textContent=two.length?`${two.length} klizačica je u dvije ekipe (${[...new Set(two.map(m=>m.ekipe.join(" i ")))].join(", ")}): vidi ih povjerenica svake ekipe, a u ukupnom zbroju broje se jednom.`:"";
   renderPanel(c);
 }
 function row(m,tag,ed){
-  const v=on(m.id),x=ex(m.id);
-  return `<li class="row${v?" on":""}"><button class="tick" data-tog="${esc(m.id)}" aria-pressed="${v}" ${ed?"":"disabled"}><span class="box"></span><span><span class="nm">${esc(m.ime)}</span><span class="tag">${esc(tag)}</span></span></button>
-  <div class="step"${v?"":" hidden"}><button data-m="${esc(m.id)}" aria-label="Manje dodatnih osoba" ${x&&ed?"":"disabled"}>−</button><span class="xv"><b>+${x}</b><small>${x===1?"osoba":"osobe"}</small></span><button data-p="${esc(m.id)}" aria-label="Više dodatnih osoba" ${x<20&&ed?"":"disabled"}>+</button></div></li>`;
+  const v=on(m.id),x=ex(m.id),n=no(m.id);
+  if(n)tag="javljeno: ne dolazi"+(tag?" · "+tag:"");
+  return `<li class="row${v?" on":""}${n?" no":""}"><button class="tick" data-tog="${esc(m.id)}" aria-pressed="${v}" ${ed?"":"disabled"}><span class="box"></span><span><span class="nm">${esc(m.ime)}</span><span class="tag">${esc(tag)}</span></span></button>
+  <div class="step"${v?"":" hidden"}><button data-m="${esc(m.id)}" aria-label="Manje dodatnih osoba" ${x&&ed?"":"disabled"}>−</button><span class="xv"><b>+${x}</b><small>${x===1?"osoba":"osobe"}</small></span><button data-p="${esc(m.id)}" aria-label="Više dodatnih osoba" ${x<20&&ed?"":"disabled"}>+</button></div>
+  <button class="nob" data-no="${esc(m.id)}" aria-pressed="${n}"${v?" hidden":""} ${ed?"":"disabled"}>${n?"✕ Ne dolazi":"Ne dolazi"}</button></li>`;
 }
 function renderPanel(c){
   const p=$("panel");
@@ -237,12 +246,12 @@ function renderPanel(c){
     if(m.vrsta!=="redovni")return row(m,m.napomena||"",ed);
     const also=m.ekipe.filter(t=>t!==cur);
     return row(m,(m.punoljetna?"punoljetna – glasuje osobno":"glasuje roditelj")+(also.length?" · i u ekipi "+also.join(", "):""),ed)});
-  p.innerHTML=`<div class="teamhead"><h2>${esc(cur)}</h2><span class="n">${c[cur].d} / ${c[cur].n} dolazi · ${c[cur].p} osoba</span></div>${ed?"":`<p class="hint">Ovu skupinu možete samo pregledavati.</p>`}<ul class="list">${list.join("")||`<li class="empty">Nema članova u ovoj skupini.</li>`}</ul><div class="done"><button id="close">Gotovo – zatvori popis</button></div>`;
+  p.innerHTML=`<div class="teamhead"><h2>${esc(cur)}</h2><span class="n">${c[cur].d} dolazi · ${c[cur].no} ne dolazi · ${c[cur].n-c[cur].d-c[cur].no} bez odgovora · ${c[cur].p} osoba</span></div>${ed?"":`<p class="hint">Ovu skupinu možete samo pregledavati.</p>`}<ul class="list">${list.join("")||`<li class="empty">Nema članova u ovoj skupini.</li>`}</ul><div class="done"><button id="close">Gotovo – zatvori popis</button></div>`;
 }
 const pend={};
 async function put(id){
   if(pend[id]){pend[id]=2;return}pend[id]=1;
-  try{do{pend[id]=1;const v=dol[id]||{d:false,x:0};await setDoc(doc(fs,"dol",id),{d:!!v.d,x:v.x|0,tko:user.email.toLowerCase(),kad:serverTimestamp()})}while(pend[id]===2)}
+  try{do{pend[id]=1;const v=dol[id]||{d:false,x:0,n:false};await setDoc(doc(fs,"dol",id),{d:!!v.d,x:v.x|0,n:!v.d&&!!v.n,tko:user.email.toLowerCase(),kad:serverTimestamp()})}while(pend[id]===2)}
   catch(e){st.textContent="Promjena nije spremljena ("+e.code+").";}
   finally{delete pend[id]}
 }
@@ -250,10 +259,11 @@ document.addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b)return;
   if(b.id==="close"){saved=cur;cur=null;render();window.scrollTo({top:0,behavior:"smooth"});return}
   if(b.dataset.t){cur=b.dataset.t;saved="";render();$("panel").scrollIntoView({block:"start",behavior:"smooth"});return}
-  const id=b.dataset.tog||b.dataset.m||b.dataset.p;if(!id)return;
+  const id=b.dataset.tog||b.dataset.m||b.dataset.p||b.dataset.no;if(!id)return;
   const m=members.find(x=>x.id===id);if(!m||!canEdit(m))return;
-  const v=Object.assign({d:false,x:0},dol[id]);
-  if(b.dataset.tog){v.d=!v.d;if(!v.d)v.x=0}else if(b.dataset.m)v.x=Math.max(0,(v.x|0)-1);else v.x=Math.min(20,(v.x|0)+1);
+  const v=Object.assign({d:false,x:0,n:false},dol[id]);
+  if(b.dataset.no){v.n=!v.n;if(v.n){v.d=false;v.x=0}}
+  else if(b.dataset.tog){v.d=!v.d;if(v.d)v.n=false;else v.x=0}else if(b.dataset.m)v.x=Math.max(0,(v.x|0)-1);else v.x=Math.min(20,(v.x|0)+1);
   dol[id]=v;render();put(id);
 });
 
@@ -291,8 +301,8 @@ $("seed").onchange=async e=>{
 };
 $("csv").onclick=()=>{
   const q=s=>`"${String(s??"").replace(/"/g,'""')}"`;
-  const lines=[["Skupina","Ime i prezime","Vrsta","Glasuje","Dolazi","Dodatne osobe","Pravo glasa"].map(q).join(";")];
-  for(const g of ALL)for(const m of inG(g))lines.push([g,m.ime,m.vrsta,m.vrsta==="redovni"?(m.punoljetna?"osobno":"roditelj/skrbnik"):"osobno",on(m.id)?"DA":"NE",ex(m.id),m.glas?"DA":"NE"].map(q).join(";"));
+  const lines=[["Skupina","Ime i prezime","Vrsta","Glasuje","Status","Dodatne osobe","Pravo glasa"].map(q).join(";")];
+  for(const g of ALL)for(const m of inG(g))lines.push([g,m.ime,m.vrsta,m.vrsta==="redovni"?(m.punoljetna?"osobno":"roditelj/skrbnik"):"osobno",on(m.id)?"dolazi":no(m.id)?"ne dolazi":"bez odgovora",ex(m.id),m.glas?"DA":"NE"].map(q).join(";"));
   const blob=new Blob(["﻿"+lines.join("\r\n")],{type:"text/csv;charset=utf-8"});
   const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="skupstina-dolasci.csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
 };

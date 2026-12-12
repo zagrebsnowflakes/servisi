@@ -19,7 +19,7 @@ Vlasnik: Krešimir Vidović, tajnik kluba (kresimir.vidovic@ksk-zagrebacke-pahul
 ## Firestore
 - `ovlasti/{email malim slovima}`: `{uloga: "admin"|"povjerenica", ekipe: [..], ime, rod: "m"|"z"}` – ime i rod za pozdrav „Dobrodošao/Dobrodošla, ime!” na naslovnoj
 - `clanovi/{id}`: `{ime, ekipe[], vrsta: "redovni"|"počasni"|"podupirući", glas: bool, punoljetna?, napomena?}` – id `kNNN` = šifra iz REGISTRA, `pNN` počasni, `sNN` podupirući.
-- `dol/{id člana}`: `{d: bool, x: 0–20, tko, kad}` – povjerenica piše samo za članove svojih ekipa.
+- `dol/{id člana}`: `{d: bool (dolazi), x: 0–20 (dodatne osobe), n: bool (javljeno da ne dolazi; nikad zajedno s d), tko, kad}` – povjerenica piše samo za članove svojih ekipa.
 
 ## Pravila koja se ne krše
 - **Osobni podaci ne idu u repozitorij** (repo nije javan, ali svejedno): `seed.json`, xlsx registri i slično su u `.gitignore`. Imena članova žive samo u Firestoreu.

@@ -24,7 +24,9 @@ service cloud.firestore {
       allow read: if smijeCitati();
       allow delete: if admin();
       allow create, update: if
-        request.resource.data.keys().hasOnly(['d', 'x', 'tko', 'kad'])
+        request.resource.data.keys().hasOnly(['d', 'x', 'n', 'tko', 'kad'])
+        && request.resource.data.get('n', false) is bool
+        && !(request.resource.data.d == true && request.resource.data.get('n', false) == true)
         && request.resource.data.tko == mail()
         && request.resource.data.d is bool
         && request.resource.data.x is int

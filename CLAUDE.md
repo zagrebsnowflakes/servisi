@@ -20,7 +20,7 @@ Vlasnik: Krešimir Vidović, tajnik kluba (kresimir.vidovic@ksk-zagrebacke-pahul
 ## Firestore
 - `ovlasti/{email malim slovima}`: `{uloga: "admin"|"povjerenica", ekipe: [..], ime, rod: "m"|"z"}` – ime i rod za pozdrav „Dobrodošao/Dobrodošla, ime!” na naslovnoj
 - `clanovi/{id}`: `{ime, ekipe[], vrsta: "redovni"|"počasni"|"podupirući", glas: bool, punoljetna?, napomena?}` – id `kNNN` = šifra iz REGISTRA, `pNN` počasni, `sNN` podupirući.
-- `registar/{id člana}`: `{sifra, prezime, ime, datumRodjenja, oib, datumPristupanja, adresa, postanskiBroj, mjesto, majka, majkaMob, majkaEmail, otac, otacMob, otacEmail, mob, email, ekipe[], kategorija, status}` – čitanje i pisanje samo admin. Puni se iz `registar.json` (izvodi se iz REGISTAR ČLANOVA.xlsx; nikad u repozitorij).
+- `registar/{id člana}`: `{sifra, prezime, ime, datumRodjenja, oib, datumPristupanja, adresa, postanskiBroj, mjesto, majka, majkaMob, majkaEmail, otac, otacMob, otacEmail, mob, email, ekipe[], kategorija, status}` – čitanje i pisanje samo admin. Puni se automatski iz Google tablice registra skriptom `apps-script/registar-sync.gs` (Apps Script u tablici, izbornik „Portal”, okidač svaki sat; piše preko Firestore REST API-ja pod računom vlasnika tablice, ne dira `ekipe`, briše neaktivne) ili ručno iz `registar.json`.
 - `dol/{id člana}`: `{d: bool (dolazi), x: 0–20 (dodatne osobe), n: bool (javljeno da ne dolazi; nikad zajedno s d), tko, kad}` – povjerenica piše samo za članove svojih ekipa.
 
 ## Pravila koja se ne krše

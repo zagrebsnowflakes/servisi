@@ -10,14 +10,14 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       # Prijava bez ključa (Workload Identity Federation) – dopušteno samo ovom repozitoriju
-      - uses: google-github-actions/auth@v2
+      - uses: google-github-actions/auth@v3
         with:
           workload_identity_provider: projects/970817995729/locations/global/workloadIdentityPools/github/providers/servisi
           service_account: github-deploy@pahuljice-4c640.iam.gserviceaccount.com
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
-          node-version: 20
+          node-version: 22
       - name: Objava stranica i pravila baze
         run: npx -y firebase-tools@14 deploy --only hosting,firestore:rules --project pahuljice-4c640 --non-interactive

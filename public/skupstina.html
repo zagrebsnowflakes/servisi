@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="hr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skupština – dolasci po ekipama</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f9fd,#081a33);--card:light-dark(#ffffff,#0f2547);--ink:light-dark(#0b2e59,#e6f2fa);--mut:light-dark(#4d6683,#9fb6d1);--line:light-dark(#d3e3f1,#1f3b63);--blue:light-dark(#2f7fd1,#6fb0ff);--hot:#ff5a5f;--ok:light-dark(#1f8a5b,#5fd39b)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:Lexend,Inter,sans-serif;text-wrap:balance}
+.band{padding:clamp(20px,4vw,48px) max(5vw,16px)}.wrap{max-width:860px;margin:0 auto}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.top{background:#0b2e59;color:#e6f2fa}
+.top h1{margin:0 0 4px;font-size:clamp(28px,5vw,42px);line-height:1.05}
+.top p{margin:0;color:#b9d3ee}
+.back{display:inline-block;color:#b9d3ee;text-decoration:none;font-size:14px;margin-bottom:14px}.back:hover{color:#fff}
+.lead{margin:16px 0 0!important;color:#e6f2fa!important;max-width:68ch}
+.who{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:14px;font-size:14px;color:#b9d3ee}
+.who button{background:none;border:1px solid #3b6aa3;color:#e6f2fa;border-radius:999px;padding:6px 14px;min-height:36px}
+#st{font-size:14px;color:#b9d3ee;margin-top:10px}
+.gbtn{display:inline-flex;align-items:center;gap:12px;margin-top:22px;background:#fff;color:#1f1f1f;border:0;border-radius:999px;padding:12px 22px;font-weight:600;min-height:48px}
+.gbtn svg{width:20px;height:20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.chip{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:9px 16px;min-height:44px;font-weight:500}
+.chip b{font-weight:600;color:var(--blue);margin-inline-start:6px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.chip[aria-pressed=true] b{color:inherit}
+.chip.ro{opacity:.7}
+.hint{color:var(--mut);font-size:14px;margin:0 0 16px}
+h2{font-size:24px;margin:0 0 4px;line-height:1.15}
+.list{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.row{display:flex;align-items:center;gap:12px;padding:6px 8px 6px 6px;border-top:1px solid var(--line)}.row:first-child{border-top:0}
+.tick{display:flex;align-items:center;gap:12px;flex:1;min-height:48px;background:none;border:0;text-align:start;padding:4px 8px;border-radius:10px}
+.tick:disabled{cursor:default}
+.box{flex:none;width:30px;height:30px;border-radius:8px;border:2px solid var(--line);display:grid;place-items:center;transition:background .15s}
+.on .box{background:var(--ok);border-color:var(--ok)}.on .box::after{content:"";width:12px;height:7px;border:3px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-2px)}
+.nm{font-weight:500}.tag{font-size:13px;color:var(--mut);display:block}
+.empty{padding:22px;color:var(--mut);text-align:center}
+.teamhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.teamhead .n{font-family:Lexend;font-size:20px;color:var(--blue)}
+.step{flex:none;display:flex;align-items:center;gap:2px}
+.step button{width:40px;height:40px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);font-size:20px;line-height:1}
+.step button:disabled{opacity:.35;cursor:default}.xv{min-width:54px;text-align:center;line-height:1.1}.xv b{display:block;font-size:17px}.xv small{font-size:12px;color:var(--mut)}
+.pick{padding:36px 20px;text-align:center;border:2px dashed var(--line);border-radius:14px;color:var(--mut);font-size:17px}
+.pick b{color:var(--ok);font-size:18px}
+.done{display:flex;justify-content:center;margin-top:18px}
+.done button,.btn{min-height:48px;padding:10px 26px;border:0;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:600;font-size:16px}
+.btn.sec{background:none;color:var(--ink);border:1.5px solid var(--line)}
+@media(max-width:520px){.row{flex-wrap:wrap}.step{margin-inline-start:48px;margin-bottom:6px}}
+.sum{background:light-dark(#e6f2fa,#0c2242)}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden}
+th,td{padding:10px 14px;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:13px;color:var(--mut);font-weight:600}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tfoot td{font-weight:700;border-bottom:0}
+.note{font-size:14px;color:var(--mut);margin:12px 0 0}
+.meter{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 28px}
+.big{font-size:clamp(52px,11vw,88px);line-height:.95;font-weight:700}
+.big small{font-size:.38em;color:#b9d3ee;font-weight:500}
+.ppl{font-family:Lexend;font-size:20px;color:#e6f2fa;margin-bottom:10px}.ppl b{font-size:30px}
+.bar{flex:1 1 220px;height:14px;border-radius:7px;background:#1c4577;overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#6fb0ff,#e6f2fa);transition:width .4s}
+.foot h2{color:#e6f2fa;margin-bottom:14px}
+.adm h3{font-family:Lexend;font-size:18px;margin:26px 0 8px}
+.form{display:grid;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.form input[type=email],.form select{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);font-size:16px}
+.cks{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:15px}.cks label{display:flex;gap:6px;align-items:center;min-height:32px}
+.acc td{font-size:14px}.acc button{border:0;background:none;color:var(--hot);min-height:36px}
+.row2{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+@media(max-width:600px){table{font-size:13px}}
+</style></head><body>
+
+<header class="band top"><div class="wrap">
+<a class="back" href="/">← Klupski servisi</a>
+<h1>Skupština – tko dolazi</h1>
+<p>Petak, 18. prosinca 2026. u 19:00 · KSK Zagrebačke pahuljice</p>
+<p class="lead" id="lead" hidden>Najprije odaberite svoju ekipu. Zatim kvačicom označite klizačice za koje netko dolazi, a s + i − upišite koliko još osoba dolazi s njom (npr. drugi roditelj).</p>
+<button class="gbtn" id="login" hidden style="display:none"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.9 6.2C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 6.9-10.3 6.9-17.7z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.2C.9 16.5 0 20.1 0 24s.9 7.5 2.6 10.9l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.1 1.4-4.9 2.3-8.2 2.3-6.3 0-11.6-4.2-13.5-10l-7.9 6.2C6.6 42.6 14.6 48 24 48z"/></svg>Prijava Google računom</button>
+<div class="who" id="who" hidden><span id="me"></span><button id="logout">Odjava</button><button id="admbtn" hidden>Administracija</button></div>
+<div id="st">Učitavanje…</div>
+</div></header>
+
+<main class="band" id="main" hidden><div class="wrap">
+<div class="chips" id="chips" role="toolbar" aria-label="Ekipe"></div>
+<section id="panel"></section>
+</div></main>
+
+<section class="band adm" id="adm" hidden><div class="wrap">
+<h2>Administracija</h2>
+<p class="hint">Vidljivo samo administratorima.</p>
+<h3>Ovlasti – tko smije upisivati</h3>
+<form class="form" id="accf">
+<input type="email" id="accmail" placeholder="gmail adresa povjerenice" required autocomplete="off">
+<select id="accrole"><option value="povjerenica">Povjerenica – upisuje samo odabrane skupine</option><option value="admin">Administrator – sve, uključujući ovlasti</option></select>
+<div class="cks" id="accteams"></div>
+<div class="row2"><button class="btn" type="submit">Spremi ovlast</button><span class="hint" id="accmsg" style="margin:0"></span></div>
+</form>
+<div class="scroll" style="margin-top:12px"><table class="acc"><thead><tr><th>E-mail</th><th>Uloga</th><th>Skupine</th><th></th></tr></thead><tbody id="acclist"></tbody></table></div>
+<h3>Popis članova</h3>
+<p class="hint">Učitajte datoteku seed.json (ne objavljuje se na webu). Postojeći članovi s istim id-jem bit će prepisani, a dolasci ostaju.</p>
+<div class="row2"><input type="file" id="seed" accept=".json,application/json"><span class="hint" id="seedmsg" style="margin:0"></span></div>
+<h3>Izvoz</h3>
+<div class="row2"><button class="btn" id="csv">Preuzmi CSV dolazaka</button><button class="btn sec" id="reset">Obriši sve dolaske</button><span class="hint" id="expmsg" style="margin:0"></span></div>
+</div></section>
+
+<section class="band sum" id="sumb" hidden><div class="wrap">
+<h2>Zbroj po ekipama</h2>
+<p class="hint">Uživo, za sve prijavljene. „Osoba” = označeni + dodatne osobe.</p>
+<div class="scroll"><table><thead><tr><th>Ekipa</th><th class="r">Na popisu</th><th class="r">Dolazi (glasova)</th><th class="r">Osoba</th></tr></thead><tbody id="sb"></tbody><tfoot><tr><td>Ukupno</td><td class="r" id="sn"></td><td class="r" id="sd"></td><td class="r" id="sp"></td></tr></tfoot></table></div>
+<p class="note" id="un"></p>
+<p class="note">S pravom glasa: 148 redovitih članica (za maloljetne glasuje roditelj), 12 počasnih i 2 podupiruća člana = 162. Ostalih 13 podupirućih članova glasuje kao roditelji maloljetnih kćeri pa se njihov dolazak ne broji kao dodatni glas.</p>
+</div></section>
+
+<section class="band top foot" id="footb" hidden><div class="wrap">
+<h2>Ukupno dolazi</h2>
+<div class="meter"><div class="big"><span id="tot">0</span> <small>/ <span id="max">162</span> glasa</small></div><div class="ppl"><b id="ppl">0</b> osoba ukupno</div><div class="bar"><i id="totbar"></i></div></div>
+</div></section>
+
+<script type="module">
+import { firebaseConfig, ADMINI } from "./firebase-config.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import { getFirestore, collection, doc, onSnapshot, setDoc, deleteDoc, writeBatch, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+const TEAMS=["Seniorke","Juniorke","Mlađe juniorke","Kadetkinje A","Kadetkinje B","Kadetkinje C","Sinkro škola","Mixed age"];
+const OG=["Počasni","Podupirući"];
+const ALL=[...TEAMS,...OG];
+const MAXV=162;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const col=new Intl.Collator("hr",{sensitivity:"base"});
+const okey=m=>m.vrsta==="redovni"?m.ime:m.ime.replace(/^Dr\.\s*/,"").split(" ").slice(1).join(" ")+" "+m.ime;
+const st=$("st");
+
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app), fs=getFirestore(app);
+let user=null, isAdmin=false, mine=[], members=[], dol={}, acc=[], cur=null, saved="", unsub=[];
+
+const on=id=>!!(dol[id]&&dol[id].d);
+const ex=id=>on(id)?Math.max(0,Math.min(20,dol[id].x|0)):0;
+const ppl=ids=>ids.filter(on).length+ids.reduce((a,i)=>a+ex(i),0);
+const canEdit=m=>isAdmin||m.ekipe.some(e=>mine.includes(e));
+const inG=g=>members.filter(m=>m.ekipe.includes(g));
+
+$("login").onclick=async()=>{
+  const p=new GoogleAuthProvider();p.setCustomParameters({prompt:"select_account"});
+  try{await signInWithPopup(auth,p)}catch(e){if(e.code==="auth/popup-blocked"||e.code==="auth/operation-not-supported-in-environment")signInWithRedirect(auth,p);else st.textContent="Prijava nije uspjela: "+e.code}
+};
+$("logout").onclick=()=>signOut(auth);
+$("admbtn").onclick=()=>{$("adm").hidden=!$("adm").hidden;if(!$("adm").hidden)$("adm").scrollIntoView({behavior:"smooth"})};
+
+function show(logged,ok){
+  $("login").hidden=logged;$("who").hidden=!logged;
+  for(const id of["lead","main","sumb","footb"])$(id).hidden=!ok;
+  if(!ok)$("adm").hidden=true;
+}
+onAuthStateChanged(auth,u=>{
+  unsub.forEach(f=>f());unsub=[];members=[];dol={};mine=[];isAdmin=false;cur=null;
+  user=u;
+  if(!u){location.replace("/");return}
+  const mail=u.email.toLowerCase();
+  $("me").textContent=mail;
+  show(true,false);st.textContent="Provjera ovlasti…";
+  const boot=ADMINI.includes(mail);
+  const t=setTimeout(()=>{if(!members.length)st.textContent="Podaci se ne učitavaju. Ako ste tek dobili ovlast, osvježite stranicu."},10000);
+  unsub.push(onSnapshot(doc(fs,"ovlasti",mail),s=>{
+    const v=s.exists()?s.data():null;
+    isAdmin=boot||(v&&v.uloga==="admin");
+    mine=v&&Array.isArray(v.ekipe)?v.ekipe:[];
+    if(!isAdmin&&!v){clearTimeout(t);show(true,false);st.textContent="Ovaj račun ("+mail+") nema ovlast. Javite tajniku kluba koju adresu koristite.";return}
+    $("admbtn").hidden=!isAdmin;
+    if(unsub.length===1)startData(t);
+    render();
+  },e=>{clearTimeout(t);st.textContent="Ovaj račun ("+mail+") nema ovlast. Javite tajniku kluba koju adresu koristite."}));
+});
+function startData(t){
+  unsub.push(onSnapshot(collection(fs,"clanovi"),s=>{
+    members=s.docs.map(d=>({id:d.id,...d.data()})).filter(m=>Array.isArray(m.ekipe));
+    members.sort((a,b)=>col.compare(okey(a),okey(b)));
+    clearTimeout(t);show(true,true);
+    st.textContent=members.length?(isAdmin?"Administrator – možete upisivati za sve skupine.":"Možete upisivati za: "+(mine.join(", ")||"–")+". Promjene se spremaju odmah."):"Popis članova je prazan."+(isAdmin?" Učitajte seed.json u Administraciji.":"");
+    if(isAdmin&&!members.length)$("adm").hidden=false;
+    render();
+  },e=>{st.textContent="Popis nije moguće učitati ("+e.code+")."}));
+  unsub.push(onSnapshot(collection(fs,"dol"),s=>{
+    const n={};for(const d of s.docs){const v=d.data();n[d.id]={d:!!v.d,x:v.x|0}}
+    for(const k in pend)if(dol[k])n[k]=dol[k];
+    dol=n;render();
+  }));
+  if(isAdmin)unsub.push(onSnapshot(collection(fs,"ovlasti"),s=>{acc=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>a.id.localeCompare(b.id));renderAcc()}));
+}
+
+function counts(){
+  const c={};
+  for(const g of ALL){const m=inG(g),ids=m.map(x=>x.id);c[g]={n:m.length,d:ids.filter(on).length,v:m.filter(x=>x.glas&&on(x.id)).length,p:ppl(ids)}}
+  return c;
+}
+function render(){
+  if(!user||!members.length&&!isAdmin)return;
+  const c=counts();
+  const groups=ALL.filter(g=>c[g].n||isAdmin);
+  $("chips").innerHTML=groups.map(t=>`<button class="chip${isAdmin||mine.includes(t)?"":" ro"}" aria-pressed="${t===cur}" data-t="${esc(t)}">${esc(t)}<b>${c[t].d}</b></button>`).join("");
+  const uniq=members.filter(m=>m.glas&&on(m.id)).length;
+  const all=ppl(members.map(m=>m.id));
+  $("tot").textContent=uniq;$("max").textContent=MAXV;$("totbar").style.width=Math.min(100,uniq/MAXV*100)+"%";$("ppl").textContent=all;
+  $("sb").innerHTML=ALL.map(t=>`<tr><td>${esc(t)}</td><td class="r">${c[t].n}</td><td class="r">${c[t].v===c[t].d?c[t].d:c[t].d+" ("+c[t].v+" glas.)"}</td><td class="r">${c[t].p}</td></tr>`).join("");
+  $("sn").textContent=members.length;$("sd").textContent=uniq;$("sp").textContent=all;
+  const two=members.filter(m=>m.ekipe.length>1);
+  $("un").textContent=two.length?`${two.length} klizačica je u dvije ekipe (${[...new Set(two.map(m=>m.ekipe.join(" i ")))].join(", ")}): vidi ih povjerenica svake ekipe, a u ukupnom zbroju broje se jednom.`:"";
+  renderPanel(c);
+}
+function row(m,tag,ed){
+  const v=on(m.id),x=ex(m.id);
+  return `<li class="row${v?" on":""}"><button class="tick" data-tog="${esc(m.id)}" aria-pressed="${v}" ${ed?"":"disabled"}><span class="box"></span><span><span class="nm">${esc(m.ime)}</span><span class="tag">${esc(tag)}</span></span></button>
+  <div class="step"${v?"":" hidden"}><button data-m="${esc(m.id)}" aria-label="Manje dodatnih osoba" ${x&&ed?"":"disabled"}>−</button><span class="xv"><b>+${x}</b><small>${x===1?"osoba":"osobe"}</small></span><button data-p="${esc(m.id)}" aria-label="Više dodatnih osoba" ${x<20&&ed?"":"disabled"}>+</button></div></li>`;
+}
+function renderPanel(c){
+  const p=$("panel");
+  if(!cur){p.innerHTML=`<div class="pick">${saved?`<b>Hvala! Unos za ${esc(saved)} je spremljen.</b><br>`:""}Odaberite svoju ekipu gore da biste vidjeli popis.</div>`;return}
+  const ed=isAdmin||mine.includes(cur);
+  const list=inG(cur).map(m=>{
+    if(m.vrsta!=="redovni")return row(m,m.napomena||"",ed);
+    const also=m.ekipe.filter(t=>t!==cur);
+    return row(m,(m.punoljetna?"punoljetna – glasuje osobno":"glasuje roditelj")+(also.length?" · i u ekipi "+also.join(", "):""),ed)});
+  p.innerHTML=`<div class="teamhead"><h2>${esc(cur)}</h2><span class="n">${c[cur].d} / ${c[cur].n} dolazi · ${c[cur].p} osoba</span></div>${ed?"":`<p class="hint">Ovu skupinu možete samo pregledavati.</p>`}<ul class="list">${list.join("")||`<li class="empty">Nema članova u ovoj skupini.</li>`}</ul><div class="done"><button id="close">Gotovo – zatvori popis</button></div>`;
+}
+const pend={};
+async function put(id){
+  if(pend[id]){pend[id]=2;return}pend[id]=1;
+  try{do{pend[id]=1;const v=dol[id]||{d:false,x:0};await setDoc(doc(fs,"dol",id),{d:!!v.d,x:v.x|0,tko:user.email.toLowerCase(),kad:serverTimestamp()})}while(pend[id]===2)}
+  catch(e){st.textContent="Promjena nije spremljena ("+e.code+").";}
+  finally{delete pend[id]}
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.id==="close"){saved=cur;cur=null;render();window.scrollTo({top:0,behavior:"smooth"});return}
+  if(b.dataset.t){cur=b.dataset.t;saved="";render();$("panel").scrollIntoView({block:"start",behavior:"smooth"});return}
+  const id=b.dataset.tog||b.dataset.m||b.dataset.p;if(!id)return;
+  const m=members.find(x=>x.id===id);if(!m||!canEdit(m))return;
+  const v=Object.assign({d:false,x:0},dol[id]);
+  if(b.dataset.tog){v.d=!v.d;if(!v.d)v.x=0}else if(b.dataset.m)v.x=Math.max(0,(v.x|0)-1);else v.x=Math.min(20,(v.x|0)+1);
+  dol[id]=v;render();put(id);
+});
+
+// ---- administracija ----
+$("accteams").innerHTML=ALL.map(t=>`<label><input type="checkbox" value="${esc(t)}"> ${esc(t)}</label>`).join("");
+function renderAcc(){
+  $("acclist").innerHTML=acc.map(a=>`<tr><td>${esc(a.id)}</td><td>${esc(a.uloga)}</td><td>${esc((a.ekipe||[]).join(", "))}</td><td><button data-del="${esc(a.id)}">Ukloni</button></td></tr>`).join("")||`<tr><td colspan="4" class="hint">Još nema upisanih ovlasti.</td></tr>`;
+}
+$("accf").onsubmit=async e=>{
+  e.preventDefault();
+  const mail=$("accmail").value.trim().toLowerCase();
+  const ek=[...$("accteams").querySelectorAll("input:checked")].map(i=>i.value);
+  const uloga=$("accrole").value;
+  if(uloga==="povjerenica"&&!ek.length){$("accmsg").textContent="Odaberite barem jednu skupinu.";return}
+  try{await setDoc(doc(fs,"ovlasti",mail),{uloga,ekipe:ek});$("accmsg").textContent="Spremljeno: "+mail;$("accmail").value="";$("accteams").querySelectorAll("input").forEach(i=>i.checked=false)}
+  catch(err){$("accmsg").textContent="Nije spremljeno ("+err.code+")."}
+};
+$("acclist").onclick=async e=>{const b=e.target.closest("[data-del]");if(!b)return;
+  if(b.dataset.armed!=="1"){b.dataset.armed="1";b.textContent="Sigurno?";setTimeout(()=>{b.dataset.armed="";b.textContent="Ukloni"},3000);return}
+  try{await deleteDoc(doc(fs,"ovlasti",b.dataset.del))}catch(err){$("accmsg").textContent="Nije uklonjeno ("+err.code+")."}};
+$("seed").onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;
+  try{
+    const arr=JSON.parse(await f.text());if(!Array.isArray(arr))throw new Error("nije popis");
+    const b=writeBatch(fs);let n=0;
+    for(const m of arr){if(!m.id||!m.ime||!Array.isArray(m.ekipe))continue;const {id,...rest}=m;b.set(doc(fs,"clanovi",String(id)),rest);n++}
+    await b.commit();$("seedmsg").textContent=`Učitano ${n} članova.`;
+  }catch(err){$("seedmsg").textContent="Učitavanje nije uspjelo: "+(err.code||err.message)}
+  e.target.value="";
+};
+$("csv").onclick=()=>{
+  const q=s=>`"${String(s??"").replace(/"/g,'""')}"`;
+  const lines=[["Skupina","Ime i prezime","Vrsta","Glasuje","Dolazi","Dodatne osobe","Pravo glasa"].map(q).join(";")];
+  for(const g of ALL)for(const m of inG(g))lines.push([g,m.ime,m.vrsta,m.vrsta==="redovni"?(m.punoljetna?"osobno":"roditelj/skrbnik"):"osobno",on(m.id)?"DA":"NE",ex(m.id),m.glas?"DA":"NE"].map(q).join(";"));
+  const blob=new Blob(["﻿"+lines.join("\r\n")],{type:"text/csv;charset=utf-8"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="skupstina-dolasci.csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+};
+$("reset").onclick=async e=>{
+  const b=e.currentTarget;
+  if(b.dataset.armed!=="1"){b.dataset.armed="1";b.textContent="Kliknite opet za brisanje";setTimeout(()=>{b.dataset.armed="";b.textContent="Obriši sve dolaske"},4000);return}
+  b.dataset.armed="";b.textContent="Obriši sve dolaske";
+  try{const bt=writeBatch(fs);Object.keys(dol).forEach(id=>bt.delete(doc(fs,"dol",id)));await bt.commit();$("expmsg").textContent="Svi dolasci obrisani."}
+  catch(err){$("expmsg").textContent="Brisanje nije uspjelo ("+err.code+")."}
+};
+</script>
+</body></html>

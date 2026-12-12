@@ -1,0 +1,5 @@
+# Popis članova s osobnim podacima – nikad na GitHub
+seed.json
+*.xlsx
+.firebase/
+node_modules/

@@ -1,0 +1,36 @@
+rules_version = '2';
+// KSK Zagrebačke pahuljice – dolasci na skupštinu
+// Pristup imaju samo Google računi upisani u kolekciju "ovlasti" (id dokumenta = e-mail malim slovima).
+// Prvi administrator upisan je ispod (ADMINI) – promijenite adresu ako treba.
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function prijavljen() { return request.auth != null && request.auth.token.email_verified == true; }
+    function mail() { return request.auth.token.email.lower(); }
+    function ADMINI() { return ['kresimir.vidovic@ksk-zagrebacke-pahuljice.hr']; }
+    function imaOvlast() { return prijavljen() && exists(/databases/$(db)/documents/ovlasti/$(mail())); }
+    function ovlast() { return get(/databases/$(db)/documents/ovlasti/$(mail())).data; }
+    function admin() { return prijavljen() && (mail() in ADMINI() || (imaOvlast() && ovlast().uloga == 'admin')); }
+    function smijeCitati() { return admin() || imaOvlast(); }
+
+    match /ovlasti/{e} {
+      allow read: if admin() || (prijavljen() && mail() == e);
+      allow write: if admin();
+    }
+    match /clanovi/{id} {
+      allow read: if smijeCitati();
+      allow write: if admin();
+    }
+    match /dol/{id} {
+      allow read: if smijeCitati();
+      allow delete: if admin();
+      allow create, update: if
+        request.resource.data.keys().hasOnly(['d', 'x', 'tko', 'kad'])
+        && request.resource.data.tko == mail()
+        && request.resource.data.d is bool
+        && request.resource.data.x is int
+        && request.resource.data.x >= 0 && request.resource.data.x <= 20
+        && (admin() || (imaOvlast()
+            && get(/databases/$(db)/documents/clanovi/$(id)).data.ekipe.hasAny(ovlast().ekipe)));
+    }
+  }
+}

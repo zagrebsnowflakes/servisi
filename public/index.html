@@ -57,6 +57,16 @@ h1{font-size:clamp(28px,5vw,38px);margin:0 0 28px}
 .svcb em{margin-inline-start:auto;font-style:normal;font-size:22px;color:var(--blue)}
 .lo{background:none;border:0;color:var(--mut);text-decoration:underline;padding:6px 0;min-height:36px}
 .warn{background:#fff4e5;border-radius:12px;padding:12px 14px;font-size:14px;color:#7a4b00;margin:0 0 12px!important}
+.topbar{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px max(4vw,16px)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff;min-width:0}
+.brand img{height:48px;width:auto;max-width:120px;object-fit:contain;background:#fff;border-radius:12px;padding:5px;flex:none}
+.brand span{font-family:Lexend;font-weight:500;font-size:17px;line-height:1.15}
+.user{display:flex;align-items:center;gap:10px;font-size:14px;color:#c9dcf0;min-width:0}
+.user img{width:30px;height:30px;border-radius:50%;flex:none}
+.user span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:32vw}
+.user button{flex:none;background:none;border:1px solid #3b6aa3;color:#e6f2fa;border-radius:999px;padding:6px 14px;min-height:36px;font:inherit;cursor:pointer}
+.user button:hover{background:rgba(255,255,255,.08)}
+@media(max-width:560px){.brand span{font-size:13px}.brand img{height:40px}.user{gap:6px}.user img{display:none}.user span{font-size:12px;max-width:30vw}.user button{padding:5px 10px}}
 footer{position:relative;text-align:center;font-size:13px;color:#8fb0d4;padding:18px 16px 24px}
 footer a{color:#c9dcf0;text-decoration:none}footer a:hover{color:#fff}
 </style>
@@ -67,9 +77,11 @@ footer a{color:#c9dcf0;text-decoration:none}footer a:hover{color:#fff}
 <svg viewBox="0 0 100 100" style="width:120px;right:16%;top:6%"><use href="#flake"/></svg>
 </div>
 <svg width="0" height="0" style="position:absolute"><defs><g id="flake" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"><g id="arm"><path d="M50 50V6M50 18l-8-8M50 18l8-8M50 32l-10-10M50 32l10-10"/></g><use href="#arm" transform="rotate(60 50 50)"/><use href="#arm" transform="rotate(120 50 50)"/><use href="#arm" transform="rotate(180 50 50)"/><use href="#arm" transform="rotate(240 50 50)"/><use href="#arm" transform="rotate(300 50 50)"/></g></defs></svg>
+<header class="topbar">
+<a class="brand" href="/"><img src="https://ksk-zagrebacke-pahuljice.hr/images/Zagrebacke-pahuljice-logo.png" alt=""><span>KSK Zagrebačke pahuljice</span></a>
+<div class="user" id="user" hidden><img id="ava" alt=""><span id="em"></span><button id="logout" type="button">Odjava</button></div>
+</header>
 <main><div class="box">
-<img class="logo" src="https://ksk-zagrebacke-pahuljice.hr/images/Zagrebacke-pahuljice-logo.png" alt="Logo KSK Zagrebačke pahuljice">
-<p class="club">KSK Zagrebačke pahuljice</p>
 <h1>Klupski portal elektroničkih usluga</h1>
 <div class="card" id="card">
 <div id="out">
@@ -80,11 +92,9 @@ footer a{color:#c9dcf0;text-decoration:none}footer a:hover{color:#fff}
 </div>
 <div id="in" hidden>
 <h2 class="hi" id="hi">Dobrodošli</h2>
-<p class="who"><img id="ava" alt=""><span id="em"></span></p>
 <p class="warn" id="noacc" hidden>Ovaj račun još nema ovlast za klupske usluge. Javite tajniku kluba koju adresu koristite.</p>
 <p class="pickl" id="pickl" hidden>Odaberite uslugu:</p>
 <div class="svcs" id="svcs"></div>
-<button class="lo" id="logout">Odjava</button>
 </div>
 </div>
 </div></main>
@@ -113,7 +123,7 @@ const USLUGE=[
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 $("svcs").addEventListener("click",e=>{const b=e.target.closest("[data-href]");if(b)location.href=b.dataset.href});
 onAuthStateChanged(auth,async u=>{
-  $("out").hidden=!!u;$("in").hidden=!u;
+  $("out").hidden=!!u;$("in").hidden=!u;$("user").hidden=!u;
   if(!u)return;
   const mail=u.email.toLowerCase();
   $("em").textContent=mail;

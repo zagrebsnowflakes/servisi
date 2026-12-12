@@ -17,7 +17,7 @@ Vlasnik: Krešimir Vidović, tajnik kluba (kresimir.vidovic@ksk-zagrebacke-pahul
 - `firestore.rules` – pristup samo računima iz kolekcije `ovlasti`.
 
 ## Firestore
-- `ovlasti/{email malim slovima}`: `{uloga: "admin"|"povjerenica", ekipe: [..]}`
+- `ovlasti/{email malim slovima}`: `{uloga: "admin"|"povjerenica", ekipe: [..], ime, rod: "m"|"z"}` – ime i rod za pozdrav „Dobrodošao/Dobrodošla, ime!” na naslovnoj
 - `clanovi/{id}`: `{ime, ekipe[], vrsta: "redovni"|"počasni"|"podupirući", glas: bool, punoljetna?, napomena?}` – id `kNNN` = šifra iz REGISTRA, `pNN` počasni, `sNN` podupirući.
 - `dol/{id člana}`: `{d: bool, x: 0–20, tko, kad}` – povjerenica piše samo za članove svojih ekipa.
 
@@ -29,4 +29,4 @@ Vlasnik: Krešimir Vidović, tajnik kluba (kresimir.vidovic@ksk-zagrebacke-pahul
 - Dizajn: led `#e6f2fa`, duboka plava `#0b2e59`, plava `#2f7fd1`, svijetla `#6fb0ff`; fontovi Lexend (naslovi) + Inter; mobilni prikaz mora raditi (povjerenice uglavnom s mobitela).
 
 ## Novi servis
-Nova stranica u `public/` (kopirati obrazac prijave/ovlasti iz `skupstina.html`), pločica `.svc` na `index.html`, po potrebi nova kolekcija + pravila u `firestore.rules`. Nakon pusha provjeriti zelenu kvačicu u Actions.
+Nova stranica u `public/` (kopirati obrazac prijave/ovlasti iz `skupstina.html`), novi redak u polju `USLUGE` u `index.html` (svaka usluga = jedan gumb), po potrebi nova kolekcija + pravila u `firestore.rules`. Nakon pusha provjeriti zelenu kvačicu u Actions.

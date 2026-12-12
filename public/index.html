@@ -44,6 +44,17 @@ h1{font-size:clamp(28px,5vw,38px);margin:0 0 28px}
 .svc b{display:block;font-family:Lexend;font-weight:500;font-size:17px}.svc span{font-size:14px;color:var(--mut)}
 .svc em{margin-inline-start:auto;font-style:normal;font-size:22px;color:var(--blue)}
 .svc.off{opacity:.55;pointer-events:none}
+.hi{font-size:24px!important;margin-bottom:4px!important}
+.who{display:flex;align-items:center;gap:8px;font-size:14px;margin:0 0 18px!important;overflow-wrap:anywhere}
+.who img{width:24px;height:24px;border-radius:50%;flex:none}
+.pickl{font-weight:600;color:var(--ink)!important;margin:0 0 10px!important}
+.svcs{display:grid;gap:10px;margin-bottom:8px}
+.svcb{display:flex;align-items:center;gap:14px;width:100%;padding:16px;border-radius:14px;background:var(--ice);border:1.5px solid transparent;text-align:left;font:inherit;color:inherit;cursor:pointer;min-height:76px;transition:border-color .15s,transform .15s}
+.svcb:hover{border-color:var(--blue);transform:translateY(-1px)}
+.svcb i{flex:none;width:44px;height:44px;border-radius:12px;background:var(--navy);display:grid;place-items:center}
+.svcb i svg{width:24px;height:24px}
+.svcb b{display:block;font-family:Lexend;font-weight:500;font-size:17px}.svcb small{display:block;font-size:14px;color:var(--mut)}
+.svcb em{margin-inline-start:auto;font-style:normal;font-size:22px;color:var(--blue)}
 .lo{background:none;border:0;color:var(--mut);text-decoration:underline;padding:6px 0;min-height:36px}
 .warn{background:#fff4e5;border-radius:12px;padding:12px 14px;font-size:14px;color:#7a4b00;margin:0 0 12px!important}
 footer{position:relative;text-align:center;font-size:13px;color:#8fb0d4;padding:18px 16px 24px}
@@ -68,9 +79,11 @@ footer a{color:#c9dcf0;text-decoration:none}footer a:hover{color:#fff}
 <p class="small" id="msg">Nemate pristup? Javite se tajniku kluba na kresimir.vidovic@ksk-zagrebacke-pahuljice.hr.</p>
 </div>
 <div id="in" hidden>
-<div class="me"><img id="ava" alt=""><div><b id="nm"></b><span id="em"></span></div></div>
-<p class="warn" id="noacc" hidden>Ovaj račun još nema ovlast za klupske servise. Javite tajniku kluba koju adresu koristite.</p>
-<a class="svc" id="s-skup" href="/skupstina.html"><i><svg viewBox="0 0 24 24" fill="none" stroke="#e6f2fa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></i><span><b>Potvrda dolaska na skupštinu</b><span>18. prosinca 2026. u 19:00 – po ekipama</span></span><em>→</em></a>
+<h2 class="hi" id="hi">Dobrodošli</h2>
+<p class="who"><img id="ava" alt=""><span id="em"></span></p>
+<p class="warn" id="noacc" hidden>Ovaj račun još nema ovlast za klupske usluge. Javite tajniku kluba koju adresu koristite.</p>
+<p class="pickl" id="pickl" hidden>Odaberite uslugu:</p>
+<div class="svcs" id="svcs"></div>
 <button class="lo" id="logout">Odjava</button>
 </div>
 </div>
@@ -92,15 +105,27 @@ $("login").onclick=async()=>{
     else if(e.code!=="auth/popup-closed-by-user"&&e.code!=="auth/cancelled-popup-request")$("msg").textContent="Prijava nije uspjela ("+e.code+").";}
 };
 $("logout").onclick=()=>signOut(auth);
+// Usluge portala: svaka je jedan gumb. Nova usluga = novi redak ovdje.
+const USLUGE=[
+  {naziv:"Potvrda dolaska na skupštinu",opis:"18. prosinca 2026. u 19:00 – po ekipama",href:"/skupstina.html",
+   ikona:'<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/>'}
+];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+$("svcs").addEventListener("click",e=>{const b=e.target.closest("[data-href]");if(b)location.href=b.dataset.href});
 onAuthStateChanged(auth,async u=>{
   $("out").hidden=!!u;$("in").hidden=!u;
   if(!u)return;
   const mail=u.email.toLowerCase();
-  $("nm").textContent=u.displayName||mail;$("em").textContent=mail;
-  if(u.photoURL){$("ava").src=u.photoURL;$("ava").referrerPolicy="no-referrer"}else $("ava").hidden=true;
-  let ok=ADMINI.includes(mail);
-  if(!ok){try{ok=(await getDoc(doc(fs,"ovlasti",mail))).exists()}catch(e){ok=false}}
-  $("noacc").hidden=ok;$("s-skup").classList.toggle("off",!ok);
+  $("em").textContent=mail;
+  if(u.photoURL){$("ava").src=u.photoURL;$("ava").referrerPolicy="no-referrer";$("ava").hidden=false}else $("ava").hidden=true;
+  let ov=null;
+  try{const s=await getDoc(doc(fs,"ovlasti",mail));if(s.exists())ov=s.data()}catch(e){}
+  const ok=!!ov||ADMINI.includes(mail);
+  const ime=(ov&&ov.ime)||(u.displayName||"").trim();
+  const poz=ov&&ov.rod==="m"?"Dobrodošao":ov&&ov.rod==="z"?"Dobrodošla":"Dobrodošli";
+  $("hi").textContent=ime?poz+", "+ime+"!":poz+"!";
+  $("noacc").hidden=ok;$("pickl").hidden=!ok;
+  $("svcs").innerHTML=ok?USLUGE.map(x=>`<button class="svcb" type="button" data-href="${esc(x.href)}"><i><svg viewBox="0 0 24 24" fill="none" stroke="#e6f2fa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${x.ikona}</svg></i><span><b>${esc(x.naziv)}</b><small>${esc(x.opis)}</small></span><em>→</em></button>`).join(""):"";
 });
 </script>
 </body></html>

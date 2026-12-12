@@ -91,12 +91,14 @@ tfoot td{font-weight:700;border-bottom:0}
 <p class="hint">Vidljivo samo administratorima.</p>
 <h3>Ovlasti – tko smije upisivati</h3>
 <form class="form" id="accf">
-<input type="email" id="accmail" placeholder="gmail adresa povjerenice" required autocomplete="off">
+<input type="email" id="accmail" placeholder="gmail adresa" required autocomplete="off">
+<div class="row2"><input type="text" id="accime" placeholder="Ime i prezime (za pozdrav)" autocomplete="off" style="flex:1 1 220px;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);font-size:16px">
+<select id="accrod" style="flex:0 1 200px"><option value="z">Dobrodošla (ž)</option><option value="m">Dobrodošao (m)</option></select></div>
 <select id="accrole"><option value="povjerenica">Povjerenica – upisuje samo odabrane skupine</option><option value="admin">Administrator – sve, uključujući ovlasti</option></select>
 <div class="cks" id="accteams"></div>
 <div class="row2"><button class="btn" type="submit">Spremi ovlast</button><span class="hint" id="accmsg" style="margin:0"></span></div>
 </form>
-<div class="scroll" style="margin-top:12px"><table class="acc"><thead><tr><th>E-mail</th><th>Uloga</th><th>Skupine</th><th></th></tr></thead><tbody id="acclist"></tbody></table></div>
+<div class="scroll" style="margin-top:12px"><table class="acc"><thead><tr><th>E-mail</th><th>Ime</th><th>Uloga</th><th>Skupine</th><th></th></tr></thead><tbody id="acclist"></tbody></table></div>
 <h3>Popis članova</h3>
 <p class="hint">Učitajte datoteku seed.json (ne objavljuje se na webu). Postojeći članovi s istim id-jem bit će prepisani, a dolasci ostaju.</p>
 <div class="row2"><input type="file" id="seed" accept=".json,application/json"><span class="hint" id="seedmsg" style="margin:0"></span></div>
@@ -246,7 +248,7 @@ document.addEventListener("click",e=>{
 // ---- administracija ----
 $("accteams").innerHTML=ALL.map(t=>`<label><input type="checkbox" value="${esc(t)}"> ${esc(t)}</label>`).join("");
 function renderAcc(){
-  $("acclist").innerHTML=acc.map(a=>`<tr><td>${esc(a.id)}</td><td>${esc(a.uloga)}</td><td>${esc((a.ekipe||[]).join(", "))}</td><td><button data-del="${esc(a.id)}">Ukloni</button></td></tr>`).join("")||`<tr><td colspan="4" class="hint">Još nema upisanih ovlasti.</td></tr>`;
+  $("acclist").innerHTML=acc.map(a=>`<tr><td>${esc(a.id)}</td><td>${esc(a.ime||"–")}${a.rod?` (${a.rod==="m"?"m":"ž"})`:""}</td><td>${esc(a.uloga)}</td><td>${esc((a.ekipe||[]).join(", "))}</td><td><button data-edit="${esc(a.id)}" style="color:var(--blue)">Uredi</button><button data-del="${esc(a.id)}">Ukloni</button></td></tr>`).join("")||`<tr><td colspan="5" class="hint">Još nema upisanih ovlasti.</td></tr>`;
 }
 $("accf").onsubmit=async e=>{
   e.preventDefault();
@@ -254,10 +256,15 @@ $("accf").onsubmit=async e=>{
   const ek=[...$("accteams").querySelectorAll("input:checked")].map(i=>i.value);
   const uloga=$("accrole").value;
   if(uloga==="povjerenica"&&!ek.length){$("accmsg").textContent="Odaberite barem jednu skupinu.";return}
-  try{await setDoc(doc(fs,"ovlasti",mail),{uloga,ekipe:ek});$("accmsg").textContent="Spremljeno: "+mail;$("accmail").value="";$("accteams").querySelectorAll("input").forEach(i=>i.checked=false)}
+  const ime=$("accime").value.trim(),rod=$("accrod").value;
+  try{await setDoc(doc(fs,"ovlasti",mail),{uloga,ekipe:ek,ime,rod});$("accmsg").textContent="Spremljeno: "+mail;$("accmail").value="";$("accime").value="";$("accteams").querySelectorAll("input").forEach(i=>i.checked=false)}
   catch(err){$("accmsg").textContent="Nije spremljeno ("+err.code+")."}
 };
-$("acclist").onclick=async e=>{const b=e.target.closest("[data-del]");if(!b)return;
+$("acclist").onclick=async e=>{
+  const ed=e.target.closest("[data-edit]");
+  if(ed){const a=acc.find(x=>x.id===ed.dataset.edit);if(!a)return;$("accmail").value=a.id;$("accime").value=a.ime||"";$("accrod").value=a.rod==="m"?"m":"z";$("accrole").value=a.uloga==="admin"?"admin":"povjerenica";
+    $("accteams").querySelectorAll("input").forEach(i=>i.checked=(a.ekipe||[]).includes(i.value));$("accmsg").textContent="Uređujete "+a.id+" – promijenite i kliknite Spremi ovlast.";$("accf").scrollIntoView({behavior:"smooth",block:"center"});return}
+  const b=e.target.closest("[data-del]");if(!b)return;
   if(b.dataset.armed!=="1"){b.dataset.armed="1";b.textContent="Sigurno?";setTimeout(()=>{b.dataset.armed="";b.textContent="Ukloni"},3000);return}
   try{await deleteDoc(doc(fs,"ovlasti",b.dataset.del))}catch(err){$("accmsg").textContent="Nije uklonjeno ("+err.code+")."}};
 $("seed").onchange=async e=>{

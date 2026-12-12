@@ -64,12 +64,9 @@ Naredba `firebase deploy` objavljuje i stranicu i pravila baze. Kad nešto promi
 
 ## Automatska objava (GitHub Actions)
 
-Svaki push na granu `main` automatski objavljuje mapu `public/` na https://pahuljice-4c640.web.app
-(`.github/workflows/firebase-hosting-merge.yml`). Ključ za objavu je GitHub tajna
-`FIREBASE_SERVICE_ACCOUNT_PAHULJICE_4C640`, koju postavlja `firebase init hosting:github`.
+Svaki push na granu `main` automatski objavljuje mapu `public/` i pravila baze (`firestore.rules`)
+na projekt `pahuljice-4c640` (`.github/workflows/firebase-hosting-merge.yml`).
 
-Pravila baze (`firestore.rules`) ne objavljuju se automatski. Nakon promjene, u Cloud Shellu:
-
-```
-cd ~/servisi && git pull && firebase deploy --only firestore:rules --project pahuljice-4c640
-```
+Prijava GitHuba na Google Cloud ide bez ključa, preko Workload Identity Federation:
+pool `github`, provider `servisi` (prihvaća samo repozitorij `zagrebsnowflakes/servisi`),
+servisni račun `github-deploy@pahuljice-4c640.iam.gserviceaccount.com`.

@@ -3,14 +3,21 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
 jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: FirebaseExtended/action-hosting-deploy@v0
+      # Prijava bez ključa (Workload Identity Federation) – dopušteno samo ovom repozitoriju
+      - uses: google-github-actions/auth@v2
         with:
-          repoToken: ${{ secrets.GITHUB_TOKEN }}
-          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_PAHULJICE_4C640 }}
-          channelId: live
-          projectId: pahuljice-4c640
+          workload_identity_provider: projects/970817995729/locations/global/workloadIdentityPools/github/providers/servisi
+          service_account: github-deploy@pahuljice-4c640.iam.gserviceaccount.com
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Objava stranica i pravila baze
+        run: npx -y firebase-tools@14 deploy --only hosting,firestore:rules --project pahuljice-4c640 --non-interactive

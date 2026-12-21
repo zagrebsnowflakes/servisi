@@ -11,6 +11,7 @@ service cloud.firestore {
     function ovlast() { return get(/databases/$(db)/documents/ovlasti/$(mail())).data; }
     function admin() { return prijavljen() && (mail() in ADMINI() || (imaOvlast() && ovlast().uloga == 'admin')); }
     function smijeCitati() { return admin() || imaOvlast(); }
+    function crm() { return admin() || (imaOvlast() && ovlast().get('crm', false) == true); }
 
     match /ovlasti/{e} {
       allow read: if admin() || (prijavljen() && mail() == e);
@@ -19,6 +20,15 @@ service cloud.firestore {
     match /clanovi/{id} {
       allow read: if smijeCitati();
       allow write: if admin();
+    }
+    // CRM sponzora – administratori i korisnici s ovlašću crm
+    match /sponzori/{id} {
+      allow read, create, update: if crm();
+      allow delete: if admin();
+      match /razgovori/{rid} {
+        allow read, create: if crm();
+        allow update, delete: if admin() || (crm() && resource.data.tko == mail());
+      }
     }
     // Registar članova (osobni podaci) – samo administratori
     match /registar/{id} {

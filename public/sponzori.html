@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="hr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sponzori (CRM) – KSK Zagrebačke pahuljice</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f9fd;--card:#fff;--ink:#0b2e59;--mut:#4d6683;--line:#d3e3f1;--blue:#2f7fd1;--sky:#6fb0ff;--ice:#e6f2fa;--hot:#e0484d;--ok:#1f8a5b;--warn:#b7791f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lexend,Inter,sans-serif;text-wrap:balance;margin:0}
+.band{padding:clamp(20px,4vw,40px) max(4vw,16px)}.wrap{max-width:1200px;margin:0 auto}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+[hidden]{display:none!important}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px max(4vw,16px);background:#0b2e59;color:#fff;border-bottom:1px solid #1c4577}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff}
+.brand img{height:48px;width:auto;max-width:120px;object-fit:contain;background:#fff;border-radius:12px;padding:5px;flex:none}
+.brand span{font-family:Lexend;font-weight:500;font-size:17px;line-height:1.15}
+.user{display:flex;align-items:center;gap:10px;font-size:14px;color:#c9dcf0}
+.user img{width:30px;height:30px;border-radius:50%;flex:none}
+.user span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:32vw}
+.user button{flex:none;background:none;border:1px solid #3b6aa3;color:#e6f2fa;border-radius:999px;padding:6px 14px;min-height:36px}
+@media(max-width:600px){.topbar{flex-wrap:wrap;row-gap:10px}.brand span{font-size:14px}.brand img{height:40px}.user{width:100%;gap:8px}.user img{width:24px;height:24px}.user span{flex:1;max-width:none;font-size:13px}}
+.head{background:#0b2e59;color:#e6f2fa}
+.back{display:inline-block;color:#b9d3ee;text-decoration:none;font-size:14px;margin-bottom:12px}.back:hover{color:#fff}
+.head h1{font-size:clamp(28px,5vw,40px);line-height:1.05}
+#st{font-size:14px;color:#b9d3ee;margin-top:10px}
+.pipe{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:18px}
+.stage{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;text-align:left;cursor:pointer}
+.stage[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.stage b{display:block;font-family:Lexend;font-size:26px;line-height:1.1}
+.stage span{font-size:13px;color:var(--mut)}.stage small{display:block;font-size:12px;color:var(--ok);margin-top:2px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.tools input[type=search],.tools select{padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;font-size:16px}
+.tools input[type=search]{flex:1 1 240px}
+.btn{min-height:44px;padding:8px 18px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-weight:600;font-size:15px}
+.btn.pri{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn.del{color:var(--hot);border-color:#f3c3c5}
+.list{display:grid;gap:10px}
+.sp{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.2fr) minmax(0,1.6fr) auto;gap:6px 16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;cursor:pointer;text-align:left;width:100%}
+.sp:hover{border-color:var(--blue)}
+.sp .nm{font-weight:600;font-size:17px}.sub{display:block;color:var(--mut);font-size:13px}
+.pill{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:2px 10px;white-space:nowrap}
+.s0{background:#eef2f6;color:#4d6683}.s1{background:#e6f2fa;color:#1e5f9e}.s2{background:#fff4d6;color:#8a5a00}.s3{background:#dff3e8;color:#1f6b47}.s4{background:#fde2e2;color:#9c0006}.s5{background:#ececec;color:#666}
+.due{font-size:13px}.due.late{color:var(--hot);font-weight:600}.due.soon{color:var(--warn);font-weight:600}
+.amt{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+@media(max-width:760px){.sp{grid-template-columns:1fr auto}.sp .c3{grid-column:1/-1}}
+.empty{padding:30px;text-align:center;color:var(--mut);background:#fff;border:1px dashed var(--line);border-radius:14px}
+dialog{border:0;border-radius:16px;padding:0;width:min(760px,96vw);max-height:92vh;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(7,29,58,.55)}
+.dh{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 22px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:1}
+.dh h2{font-size:22px}.dh .x{border:0;background:none;font-size:28px;line-height:1;color:var(--mut);width:44px;height:44px}
+.db{padding:16px 22px 22px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
+.grid label{display:grid;gap:4px;font-size:13px;color:var(--mut)}
+.grid .full{grid-column:1/-1}
+.grid input,.grid select,.grid textarea,.log textarea,.log input,.log select{width:100%;padding:10px 11px;border:1.5px solid var(--line);border-radius:10px;background:#fff;font-size:16px;color:var(--ink)}
+.grid textarea{min-height:70px;resize:vertical}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.row2{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+h3{font-size:17px;margin:22px 0 10px}
+.log{display:grid;gap:8px;background:var(--ice);border-radius:12px;padding:12px}
+.log .r{display:grid;grid-template-columns:150px 150px 1fr;gap:8px}
+@media(max-width:560px){.log .r{grid-template-columns:1fr 1fr}}
+.log textarea{min-height:64px}
+.tl{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.tl li{border-left:3px solid var(--sky);padding:6px 12px;background:#fff;border-radius:0 10px 10px 0}
+.tl .meta{font-size:13px;color:var(--mut);display:flex;justify-content:space-between;gap:8px}
+.tl .meta button{border:0;background:none;color:var(--hot);font-size:13px;padding:0 4px}
+.tl p{margin:2px 0 0;white-space:pre-wrap}
+.msg{font-size:14px;color:var(--mut)}
+.deny{padding:40px 20px;text-align:center;color:var(--mut);font-size:17px}
+</style></head><body>
+
+<div class="topbar">
+<a class="brand" href="/"><img src="https://ksk-zagrebacke-pahuljice.hr/images/Zagrebacke-pahuljice-logo.png" alt=""><span>KSK Zagrebačke pahuljice</span></a>
+<div class="user" id="who" hidden><img id="ava" alt="" hidden><span id="me"></span><button id="logout" type="button">Odjava</button></div>
+</div>
+<header class="band head"><div class="wrap">
+<a class="back" href="/">← Sve usluge</a>
+<h1>Sponzori – praćenje suradnje</h1>
+<div id="st">Učitavanje…</div>
+</div></header>
+
+<main class="band" id="main" hidden><div class="wrap">
+<div class="pipe" id="pipe"></div>
+<div class="tools">
+<input type="search" id="q" placeholder="Traži tvrtku, osobu, e-mail, bilješku…" autocomplete="off">
+<select id="so"><option value="next">Po sljedećem koraku</option><option value="naziv">Po nazivu</option><option value="zadnji">Po zadnjem kontaktu</option><option value="iznos">Po iznosu</option></select>
+<button class="btn pri" id="add" type="button">+ Novi sponzor</button>
+<button class="btn" id="csv" type="button">CSV</button>
+</div>
+<div class="list" id="list"></div>
+</div></main>
+<main class="band" id="deny" hidden><div class="wrap"><div class="deny">CRM sponzora dostupan je samo osobama kojima je klub to odobrio.</div></div></main>
+
+<dialog id="dlg">
+<div class="dh"><h2 id="dt">Sponzor</h2><button class="x" id="dx" type="button" aria-label="Zatvori">×</button></div>
+<div class="db">
+<form id="f" class="grid" autocomplete="off">
+<label class="full">Tvrtka / institucija *<input name="naziv" required></label>
+<label>Status<select name="status"></select></label>
+<label>Vrsta podrške<select name="vrsta"><option value="">–</option><option>Novac</option><option>Roba</option><option>Usluga</option><option>Donacija</option><option>Kombinirano</option></select></label>
+<label>Iznos (EUR)<input name="iznos" inputmode="decimal" placeholder="npr. 2000"></label>
+<label>Za što / paket<input name="paket" placeholder="npr. dresovi, natjecanje, opći sponzor"></label>
+<label>Kontakt osoba<input name="kontakt"></label>
+<label>Funkcija<input name="funkcija"></label>
+<label>E-mail<input name="email" type="email"></label>
+<label>Telefon<input name="tel" type="tel"></label>
+<label>Web<input name="web" placeholder="https://"></label>
+<label>Odgovoran u klubu<input name="odgovoran" placeholder="ime"></label>
+<label>Sljedeći korak<input name="korak" placeholder="npr. poslati ponudu"></label>
+<label>Rok sljedećeg koraka<input name="rok" type="date"></label>
+<label class="full">Bilješke<textarea name="napomena"></textarea></label>
+</form>
+<div class="row2"><button class="btn pri" id="save" type="button">Spremi</button><button class="btn del" id="rm" type="button">Obriši sponzora</button><span class="msg" id="fmsg"></span></div>
+
+<section id="logs" hidden>
+<h3>Razgovori i kontakti</h3>
+<div class="log">
+<div class="r"><input id="ld" type="date"><select id="lv"><option>Poziv</option><option>E-mail</option><option>Sastanak</option><option>Pismo / ponuda</option><option>Poruka</option><option>Ostalo</option></select><span></span></div>
+<textarea id="lt" placeholder="Što je dogovoreno, s kim, što je sljedeće…"></textarea>
+<div class="row2" style="margin-top:0"><button class="btn pri" id="ladd" type="button">Dodaj zapis</button><span class="msg" id="lmsg"></span></div>
+</div>
+<ul class="tl" id="tl"></ul>
+</section>
+</div>
+</dialog>
+
+<script type="module">
+import { firebaseConfig, ADMINI } from "./firebase-config.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import { getFirestore, collection, doc, getDoc, onSnapshot, addDoc, setDoc, updateDoc, deleteDoc, getDocs, writeBatch, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+const STATUSI=["Potencijalni","Kontaktiran","U pregovorima","Dogovoren","Odbijen","Na čekanju"];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm=s=>String(s??"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");
+const col=new Intl.Collator("hr",{sensitivity:"base",numeric:true});
+const eur=n=>new Intl.NumberFormat("hr-HR",{style:"currency",currency:"EUR",maximumFractionDigits:0}).format(n);
+const num=v=>{const n=parseFloat(String(v??"").replace(/\./g,"").replace(",","."));return isNaN(n)?0:n};
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`};
+const hrd=s=>{if(!s)return"";const [y,m,d]=s.split("-");return `${+d}.${+m}.${y}.`};
+const app=initializeApp(firebaseConfig), auth=getAuth(app), fs=getFirestore(app);
+const st=$("st");
+let rows=[], filt=null, me="", isAdmin=false, cur=null, unsubL=null, unsub=null;
+
+$("f").status.innerHTML=STATUSI.map(s=>`<option>${s}</option>`).join("");
+$("logout").onclick=()=>signOut(auth);
+
+onAuthStateChanged(auth,async u=>{
+  if(unsub){unsub();unsub=null}
+  if(!u){location.replace("/");return}
+  me=u.email.toLowerCase();
+  $("who").hidden=false;$("me").textContent=me;
+  if(u.photoURL){$("ava").src=u.photoURL;$("ava").referrerPolicy="no-referrer";$("ava").hidden=false}
+  let ov=null;try{const s=await getDoc(doc(fs,"ovlasti",me));if(s.exists())ov=s.data()}catch(e){}
+  isAdmin=ADMINI.includes(me)||(ov&&ov.uloga==="admin");
+  if(!isAdmin&&!(ov&&ov.crm===true)){$("deny").hidden=false;st.textContent="";return}
+  $("main").hidden=false;$("rm").hidden=!isAdmin;
+  const t=setTimeout(()=>{if(!rows.length)st.textContent="Podaci se ne učitavaju – provjerite vezu i osvježite stranicu."},10000);
+  unsub=onSnapshot(collection(fs,"sponzori"),s=>{
+    clearTimeout(t);rows=s.docs.map(d=>({id:d.id,...d.data()}));
+    st.textContent=rows.length?`Sponzora u evidenciji: ${rows.length}.`:"Još nema upisanih sponzora – kliknite „+ Novi sponzor”.";
+    render(); if(cur){const r=rows.find(x=>x.id===cur);if(r)$("dt").textContent=r.naziv}
+  },e=>{clearTimeout(t);st.textContent="Podatke nije moguće učitati ("+e.code+")."});
+});
+
+function due(r){
+  if(!r.rok||["Dogovoren","Odbijen"].includes(r.status))return "";
+  const d=Math.round((new Date(r.rok)-new Date(today()))/864e5);
+  const cls=d<0?"late":d<=7?"soon":"";
+  const t=d<0?`kasni ${-d} d`:d===0?"danas":`za ${d} d`;
+  return `<span class="due ${cls}">${esc(r.korak||"Sljedeći korak")} · ${hrd(r.rok)} (${t})</span>`;
+}
+function render(){
+  const c=STATUSI.map(s=>rows.filter(r=>(r.status||"Potencijalni")===s));
+  $("pipe").innerHTML=STATUSI.map((s,i)=>`<button class="stage" type="button" data-s="${i}" aria-pressed="${filt===i}"><b>${c[i].length}</b><span>${s}</span>${c[i].some(r=>num(r.iznos))?`<small>${eur(c[i].reduce((a,r)=>a+num(r.iznos),0))}</small>`:""}</button>`).join("");
+  const q=norm($("q").value.trim()),so=$("so").value;
+  let L=rows.filter(r=>(filt===null||(r.status||"Potencijalni")===STATUSI[filt])&&(!q||norm([r.naziv,r.kontakt,r.email,r.tel,r.napomena,r.paket,r.odgovoran,r.korak,r.zadnjiSazetak].join(" ")).includes(q)));
+  L.sort((a,b)=>so==="naziv"?col.compare(a.naziv||"",b.naziv||""):so==="iznos"?num(b.iznos)-num(a.iznos):so==="zadnji"?String(b.zadnji||"").localeCompare(String(a.zadnji||"")):(a.rok||"9999").localeCompare(b.rok||"9999"));
+  $("list").innerHTML=L.map(r=>{const si=Math.max(0,STATUSI.indexOf(r.status||"Potencijalni"));return `<button class="sp" type="button" data-id="${esc(r.id)}">
+    <span><span class="nm">${esc(r.naziv)}</span><span class="sub">${esc([r.kontakt,r.funkcija].filter(Boolean).join(", "))}${r.odgovoran?` · klub: ${esc(r.odgovoran)}`:""}</span></span>
+    <span><span class="pill s${si}">${esc(r.status||"Potencijalni")}</span>${r.paket?`<span class="sub">${esc(r.paket)}</span>`:""}</span>
+    <span class="c3">${due(r)||`<span class="sub">${r.zadnji?`Zadnji kontakt ${hrd(r.zadnji)}${r.zadnjiSazetak?": "+esc(r.zadnjiSazetak.slice(0,70)):""}`:"Bez zapisa o kontaktu"}</span>`}</span>
+    <span class="amt">${num(r.iznos)?eur(num(r.iznos)):""}</span></button>`}).join("")||`<div class="empty">${rows.length?"Nema sponzora za ovaj filtar.":"Još nema upisanih sponzora."}</div>`;
+}
+$("pipe").onclick=e=>{const b=e.target.closest("[data-s]");if(!b)return;const i=+b.dataset.s;filt=filt===i?null:i;render()};
+$("q").oninput=render;$("so").onchange=render;
+$("list").onclick=e=>{const b=e.target.closest("[data-id]");if(b)openSp(b.dataset.id)};
+$("add").onclick=()=>openSp(null);
+$("dx").onclick=()=>$("dlg").close();
+$("dlg").addEventListener("close",()=>{if(unsubL){unsubL();unsubL=null}cur=null});
+
+const F=["naziv","status","vrsta","iznos","paket","kontakt","funkcija","email","tel","web","odgovoran","korak","rok","napomena"];
+function openSp(id){
+  cur=id;const r=id?rows.find(x=>x.id===id):{status:"Potencijalni"};
+  const f=$("f");F.forEach(k=>f[k].value=r[k]??"");
+  $("dt").textContent=id?r.naziv:"Novi sponzor";$("fmsg").textContent="";$("lmsg").textContent="";
+  $("rm").hidden=!id||!isAdmin;$("logs").hidden=!id;$("tl").innerHTML="";
+  $("ld").value=today();$("lt").value="";
+  if(id){unsubL=onSnapshot(collection(fs,"sponzori",id,"razgovori"),s=>{
+    const L=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>String(b.datum).localeCompare(String(a.datum))||((b.kad?.seconds||0)-(a.kad?.seconds||0)));
+    $("tl").innerHTML=L.map(x=>`<li><div class="meta"><span>${hrd(x.datum)} · ${esc(x.vrsta)} · ${esc(x.tko||"")}</span>${isAdmin||x.tko===me?`<button type="button" data-del="${esc(x.id)}">obriši</button>`:""}</div><p>${esc(x.sazetak)}</p></li>`).join("")||`<li><p class="sub">Još nema zapisa.</p></li>`;
+  })}
+  $("dlg").showModal();
+}
+$("save").onclick=async()=>{
+  const f=$("f");if(!f.naziv.value.trim()){f.naziv.focus();return}
+  const o={};F.forEach(k=>o[k]=f[k].value.trim());o.izmijenio=me;o.izmijenjeno=serverTimestamp();
+  try{
+    if(cur)await updateDoc(doc(fs,"sponzori",cur),o);
+    else{o.unio=me;const r=await addDoc(collection(fs,"sponzori"),o);$("dlg").close();openSp(r.id);return}
+    $("fmsg").textContent="Spremljeno.";
+  }catch(e){$("fmsg").textContent="Nije spremljeno ("+e.code+")."}
+};
+$("rm").onclick=async e=>{
+  const b=e.currentTarget;if(b.dataset.armed!=="1"){b.dataset.armed="1";b.textContent="Kliknite opet za brisanje";setTimeout(()=>{b.dataset.armed="";b.textContent="Obriši sponzora"},4000);return}
+  try{const s=await getDocs(collection(fs,"sponzori",cur,"razgovori"));const bt=writeBatch(fs);s.docs.forEach(d=>bt.delete(d.ref));bt.delete(doc(fs,"sponzori",cur));await bt.commit();$("dlg").close()}
+  catch(err){$("fmsg").textContent="Brisanje nije uspjelo ("+err.code+")."}
+};
+$("ladd").onclick=async()=>{
+  const t=$("lt").value.trim();if(!t||!cur){$("lt").focus();return}
+  const z={datum:$("ld").value||today(),vrsta:$("lv").value,sazetak:t,tko:me,kad:serverTimestamp()};
+  try{
+    await addDoc(collection(fs,"sponzori",cur,"razgovori"),z);
+    const r=rows.find(x=>x.id===cur);
+    if(!r.zadnji||z.datum>=r.zadnji)await updateDoc(doc(fs,"sponzori",cur),{zadnji:z.datum,zadnjiSazetak:t.slice(0,200)});
+    $("lt").value="";$("lmsg").textContent="Zapis dodan.";
+  }catch(e){$("lmsg").textContent="Nije spremljeno ("+e.code+")."}
+};
+$("tl").onclick=async e=>{const b=e.target.closest("[data-del]");if(!b)return;
+  if(b.dataset.armed!=="1"){b.dataset.armed="1";b.textContent="sigurno?";return}
+  try{await deleteDoc(doc(fs,"sponzori",cur,"razgovori",b.dataset.del))}catch(err){$("lmsg").textContent="Brisanje nije uspjelo ("+err.code+")."}};
+$("csv").onclick=()=>{
+  const q=s=>`"${String(s??"").replace(/"/g,'""')}"`;
+  const H=["Tvrtka","Status","Vrsta","Iznos (EUR)","Paket","Kontakt","Funkcija","E-mail","Telefon","Web","Odgovoran","Sljedeći korak","Rok","Zadnji kontakt","Zadnji zapis","Bilješke"];
+  const L=[H.map(q).join(";")].concat(rows.map(r=>[r.naziv,r.status,r.vrsta,r.iznos,r.paket,r.kontakt,r.funkcija,r.email,r.tel,r.web,r.odgovoran,r.korak,hrd(r.rok),hrd(r.zadnji),r.zadnjiSazetak,r.napomena].map(q).join(";")));
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+L.join("\r\n")],{type:"text/csv;charset=utf-8"}));a.download="sponzori.csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+};
+</script>
+</body></html>

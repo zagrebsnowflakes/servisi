@@ -12,15 +12,18 @@ Vlasnik: Krešimir Vidović, tajnik kluba (kresimir.vidovic@ksk-zagrebacke-pahul
 
 ## Struktura
 - `public/index.html` – početna: samo logo (s ksk-zagrebacke-pahuljice.hr, na bijeloj podlozi), naslov „Klupski portal elektroničkih usluga”, boje kluba i prijava Google računom; nakon prijave pločice servisa.
-- `public/skupstina.html` – „Evidencija najavljenih dolazaka” (skupština): potvrda dolaska na skupštinu po ekipama (kvačica / ne dolazi + dodatne osobe), administracija (ovlasti, učitavanje članova, CSV izvoz). Povjerenica vidi samo svoje ekipe; zbroj po ekipama i ukupno vide samo administratori (skriveno u sučelju – pravila baze još dopuštaju čitanje svima s ovlašću).
-- `public/registar.html` – Registar aktivnih članova (samo administratori): pretraga, filtar po ekipi/uzrastu, sortiranje, detalji članice i roditelja, učitavanje registar.json, CSV izvoz.
+- `public/sponzori.html` – CRM sponzora (admin ili ovlast `crm:true`): status (Potencijalni → Kontaktiran → U pregovorima → Dogovoren / Odbijen / Na čekanju), iznos, kontakt, sljedeći korak s rokom, dnevnik razgovora, CSV.
+- `public/admin.html` – Korisnici i ovlasti (samo admin): e-mail, ime i rod za pozdrav, uloga (admin/korisnik), usluga CRM.
+- `public/registar.html` – Registar članova (samo administratori) – **glavna evidencija** (od 21.12.2026.): pretraga, filtri (ekipa, uzrast, aktivni/ispisani), novi član, uređivanje, ispis (status neaktivan + datum), uvoz registar.json za početno punjenje, CSV izvoz.
+- Skupština 18.12.2026. je završena; stranica `skupstina.html` uklonjena (kolekcije `clanovi` i `dol` ostale su u bazi).
 - `public/firebase-config.js` – firebaseConfig i `ADMINI` (mora odgovarati funkciji `ADMINI()` u `firestore.rules`).
 - `firestore.rules` – pristup samo računima iz kolekcije `ovlasti`.
 
 ## Firestore
-- `ovlasti/{email malim slovima}`: `{uloga: "admin"|"povjerenica", ekipe: [..], ime, rod: "m"|"z"}` – ime i rod za pozdrav „Dobrodošao/Dobrodošla, ime!” na naslovnoj
+- `ovlasti/{email malim slovima}`: `{uloga: "admin"|"korisnik"(ili stari "povjerenica"), crm: bool, ekipe: [..], ime, rod: "m"|"z"}` – ime i rod za pozdrav „Dobrodošao/Dobrodošla, ime!” na naslovnoj
 - `clanovi/{id}`: `{ime, ekipe[], vrsta: "redovni"|"počasni"|"podupirući", glas: bool, punoljetna?, napomena?}` – id `kNNN` = šifra iz REGISTRA, `pNN` počasni, `sNN` podupirući.
-- `registar/{id člana}`: `{sifra, prezime, ime, datumRodjenja, oib, datumPristupanja, adresa, postanskiBroj, mjesto, majka, majkaMob, majkaEmail, otac, otacMob, otacEmail, mob, email, ekipe[], kategorija, status}` – čitanje i pisanje samo admin. Puni se automatski iz Google tablice registra skriptom `apps-script/registar-sync.gs` (Apps Script u tablici, izbornik „Portal”, okidač svaki sat; piše preko Firestore REST API-ja pod računom vlasnika tablice, ne dira `ekipe`, briše neaktivne) ili ručno iz `registar.json`.
+- `registar/{id člana}`: `{sifra, prezime, ime, datumRodjenja, oib, datumPristupanja, adresa, postanskiBroj, mjesto, majka, majkaMob, majkaEmail, otac, otacMob, otacEmail, mob, email, ekipe[], kategorija, status}` – čitanje i pisanje samo admin. Vodi se izravno na portalu (registar.html); dodatno polje `datumPrestanka`. Skripta `apps-script/registar-sync.gs` (Google tablica → baza) više se NE smije pokretati jer bi prepisala izmjene s portala i obrisala ispisane.
+- `sponzori/{id}`: `{naziv, status, vrsta, iznos, paket, kontakt, funkcija, email, tel, web, odgovoran, korak, rok (gggg-mm-dd), napomena, zadnji, zadnjiSazetak, unio, izmijenio, izmijenjeno}`; podkolekcija `razgovori/{id}`: `{datum, vrsta, sazetak, tko, kad}`.
 - `dol/{id člana}`: `{d: bool (dolazi), x: 0–20 (dodatne osobe), n: bool (javljeno da ne dolazi; nikad zajedno s d), tko, kad}` – povjerenica piše samo za članove svojih ekipa.
 
 ## Pravila koja se ne krše
@@ -31,4 +34,4 @@ Vlasnik: Krešimir Vidović, tajnik kluba (kresimir.vidovic@ksk-zagrebacke-pahul
 - Dizajn: led `#e6f2fa`, duboka plava `#0b2e59`, plava `#2f7fd1`, svijetla `#6fb0ff`; fontovi Lexend (naslovi) + Inter; mobilni prikaz mora raditi (povjerenice uglavnom s mobitela).
 
 ## Novi servis
-Nova stranica u `public/` (kopirati obrazac prijave/ovlasti iz `skupstina.html`), novi redak u polju `USLUGE` u `index.html` (svaka usluga = jedan gumb; `admin:true` = vidi samo administrator), po potrebi nova kolekcija + pravila u `firestore.rules`. Nakon pusha provjeriti zelenu kvačicu u Actions.
+Nova stranica u `public/` (kopirati obrazac prijave/ovlasti iz `sponzori.html` ili `registar.html`), novi redak u polju `USLUGE` u `index.html` (svaka usluga = jedan gumb; `admin:true` = vidi samo administrator, `crm:true` = admin ili ovlast crm), po potrebi nova kolekcija + pravila u `firestore.rules`. Nakon pusha provjeriti zelenu kvačicu u Actions.

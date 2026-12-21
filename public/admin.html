@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="hr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Korisnici i ovlasti – KSK Zagrebačke pahuljice</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f9fd;--card:#fff;--ink:#0b2e59;--mut:#4d6683;--line:#d3e3f1;--blue:#2f7fd1;--ice:#e6f2fa;--hot:#e0484d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Lexend,Inter,sans-serif;margin:0}
+.band{padding:clamp(20px,4vw,40px) max(4vw,16px)}.wrap{max-width:960px;margin:0 auto}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+[hidden]{display:none!important}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px max(4vw,16px);background:#0b2e59;color:#fff;border-bottom:1px solid #1c4577}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff}
+.brand img{height:48px;width:auto;max-width:120px;object-fit:contain;background:#fff;border-radius:12px;padding:5px;flex:none}
+.brand span{font-family:Lexend;font-weight:500;font-size:17px;line-height:1.15}
+.user{display:flex;align-items:center;gap:10px;font-size:14px;color:#c9dcf0}
+.user img{width:30px;height:30px;border-radius:50%;flex:none}
+.user span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:32vw}
+.user button{flex:none;background:none;border:1px solid #3b6aa3;color:#e6f2fa;border-radius:999px;padding:6px 14px;min-height:36px}
+@media(max-width:600px){.topbar{flex-wrap:wrap;row-gap:10px}.brand span{font-size:14px}.brand img{height:40px}.user{width:100%;gap:8px}.user span{flex:1;max-width:none;font-size:13px}}
+.head{background:#0b2e59;color:#e6f2fa}
+.back{display:inline-block;color:#b9d3ee;text-decoration:none;font-size:14px;margin-bottom:12px}.back:hover{color:#fff}
+.head h1{font-size:clamp(28px,5vw,40px);line-height:1.05}
+#st{font-size:14px;color:#b9d3ee;margin-top:10px}
+h2{font-size:20px;margin:0 0 10px}
+.form{display:grid;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.form input[type=email],.form input[type=text],.form select{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);font-size:16px}
+.cks{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px}.cks label{display:flex;gap:6px;align-items:center;min-height:32px}
+.lbl{font-size:13px;color:var(--mut);margin:4px 0 -4px}
+.row2{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{min-height:44px;padding:8px 20px;border-radius:10px;border:0;background:var(--ink);color:#fff;font-weight:600;font-size:15px}
+.hint{color:var(--mut);font-size:14px;margin:0}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:18px;font-size:14px}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--ice);font-size:13px;color:var(--mut)}
+td button{border:0;background:none;min-height:36px;font-size:14px}
+.ed{color:var(--blue)}.rmv{color:var(--hot)}
+@media(max-width:640px){thead{display:none}table,tbody,tr,td{display:block}tr{padding:8px 12px;border-bottom:1px solid var(--line)}td{border:0;padding:2px 0}}
+.deny{padding:40px 20px;text-align:center;color:var(--mut);font-size:17px}
+</style></head><body>
+<div class="topbar">
+<a class="brand" href="/"><img src="https://ksk-zagrebacke-pahuljice.hr/images/Zagrebacke-pahuljice-logo.png" alt=""><span>KSK Zagrebačke pahuljice</span></a>
+<div class="user" id="who" hidden><img id="ava" alt="" hidden><span id="me"></span><button id="logout" type="button">Odjava</button></div>
+</div>
+<header class="band head"><div class="wrap">
+<a class="back" href="/">← Sve usluge</a>
+<h1>Korisnici i ovlasti</h1>
+<div id="st">Učitavanje…</div>
+</div></header>
+
+<main class="band" id="main" hidden><div class="wrap">
+<h2>Dodaj ili uredi korisnika</h2>
+<form class="form" id="accf">
+<input type="email" id="accmail" placeholder="Google / Gmail adresa" required autocomplete="off">
+<div class="row2"><input type="text" id="accime" placeholder="Ime i prezime (za pozdrav)" autocomplete="off" style="flex:1 1 220px">
+<select id="accrod" style="flex:0 1 200px"><option value="z">Dobrodošla (ž)</option><option value="m">Dobrodošao (m)</option></select></div>
+<select id="accrole"><option value="korisnik">Korisnik – samo usluge označene ispod</option><option value="admin">Administrator – sve usluge i upravljanje korisnicima</option></select>
+<p class="lbl">Usluge (za korisnika)</p>
+<div class="cks"><label><input type="checkbox" id="acccrm"> Sponzori (CRM)</label></div>
+<div class="row2"><button class="btn" type="submit">Spremi</button><span class="hint" id="accmsg"></span></div>
+</form>
+<table><thead><tr><th>E-mail</th><th>Ime</th><th>Uloga</th><th>Usluge</th><th></th></tr></thead><tbody id="acclist"></tbody></table>
+<p class="hint" style="margin-top:12px">Registar članova i upravljanje korisnicima vide samo administratori. Prijava je Google računom; adresa mora biti točno ona kojom se osoba prijavljuje.</p>
+</div></main>
+<main class="band" id="deny" hidden><div class="wrap"><div class="deny">Ova stranica dostupna je samo administratorima.</div></div></main>
+
+<script type="module">
+import { firebaseConfig, ADMINI } from "./firebase-config.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import { getFirestore, collection, doc, getDoc, onSnapshot, setDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const app=initializeApp(firebaseConfig), auth=getAuth(app), fs=getFirestore(app);
+let acc=[], unsub=null;
+$("logout").onclick=()=>signOut(auth);
+onAuthStateChanged(auth,async u=>{
+  if(unsub){unsub();unsub=null}
+  if(!u){location.replace("/");return}
+  const me=u.email.toLowerCase();$("who").hidden=false;$("me").textContent=me;
+  if(u.photoURL){$("ava").src=u.photoURL;$("ava").referrerPolicy="no-referrer";$("ava").hidden=false}
+  let admin=ADMINI.includes(me);
+  if(!admin){try{const s=await getDoc(doc(fs,"ovlasti",me));admin=s.exists()&&s.data().uloga==="admin"}catch(e){}}
+  if(!admin){$("deny").hidden=false;$("st").textContent="";return}
+  $("main").hidden=false;
+  unsub=onSnapshot(collection(fs,"ovlasti"),s=>{acc=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>a.id.localeCompare(b.id));$("st").textContent=`Korisnika s pristupom: ${acc.length}.`;render()},
+    e=>{$("st").textContent="Popis nije moguće učitati ("+e.code+")."});
+});
+function render(){
+  $("acclist").innerHTML=acc.map(a=>`<tr><td>${esc(a.id)}</td><td>${esc(a.ime||"–")}${a.rod?` (${a.rod==="m"?"m":"ž"})`:""}</td><td>${a.uloga==="admin"?"Administrator":"Korisnik"}</td><td>${a.uloga==="admin"?"sve":esc([a.crm?"Sponzori":""].filter(Boolean).join(", ")||"–")}</td><td><button class="ed" data-edit="${esc(a.id)}">Uredi</button> <button class="rmv" data-del="${esc(a.id)}">Ukloni</button></td></tr>`).join("")||`<tr><td colspan="5">Još nema korisnika.</td></tr>`;
+}
+$("accf").onsubmit=async e=>{
+  e.preventDefault();
+  const mail=$("accmail").value.trim().toLowerCase();
+  const old=acc.find(a=>a.id===mail)||{};
+  const o={...old,uloga:$("accrole").value,ime:$("accime").value.trim(),rod:$("accrod").value,crm:$("acccrm").checked,ekipe:old.ekipe||[]};
+  delete o.id;
+  try{await setDoc(doc(fs,"ovlasti",mail),o);$("accmsg").textContent="Spremljeno: "+mail;$("accf").reset()}
+  catch(err){$("accmsg").textContent="Nije spremljeno ("+err.code+")."}
+};
+$("acclist").onclick=async e=>{
+  const ed=e.target.closest("[data-edit]");
+  if(ed){const a=acc.find(x=>x.id===ed.dataset.edit);if(!a)return;$("accmail").value=a.id;$("accime").value=a.ime||"";$("accrod").value=a.rod==="m"?"m":"z";$("accrole").value=a.uloga==="admin"?"admin":"korisnik";$("acccrm").checked=!!a.crm;$("accmsg").textContent="Uređujete "+a.id;$("accf").scrollIntoView({behavior:"smooth"});return}
+  const b=e.target.closest("[data-del]");if(!b)return;
+  if(b.dataset.armed!=="1"){b.dataset.armed="1";b.textContent="Sigurno?";setTimeout(()=>{b.dataset.armed="";b.textContent="Ukloni"},3000);return}
+  try{await deleteDoc(doc(fs,"ovlasti",b.dataset.del))}catch(err){$("accmsg").textContent="Nije uklonjeno ("+err.code+")."}
+};
+</script>
+</body></html>

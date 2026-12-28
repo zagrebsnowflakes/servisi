@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="hr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Registar aktivnih članova – KSK Zagrebačke pahuljice</title>
+<title>Registar članova – KSK Zagrebačke pahuljice</title>
 <meta name="robots" content="noindex,nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -82,7 +82,7 @@ button.card{cursor:pointer}button.card:hover{border-color:var(--sky)}button.card
 </div>
 <header class="band head"><div class="wrap">
 <a class="back" href="/">← Sve usluge</a>
-<h1>Registar aktivnih članova</h1>
+<h1>Registar članova</h1>
 <div id="st">Učitavanje…</div>
 </div></header>
 
@@ -103,7 +103,7 @@ button.card{cursor:pointer}button.card:hover{border-color:var(--sky)}button.card
 <select id="fa"><option value="">Svi uzrasti</option><option value="1">Punoljetni</option><option value="0">Maloljetni</option></select>
 <select id="fs"><option value="aktivan">Aktivni</option><option value="neaktivan">Ispisani</option><option value="">Svi</option></select>
 <span class="pfc" id="pfc" hidden><span id="pft"></span><button type="button" id="pfx" aria-label="Ukloni filtar">×</button></span>
-<button class="btn pri" id="nov" type="button">+ Novi član</button>
+<a class="btn pri" id="otv" href="#" target="_blank" rel="noopener" hidden>Uredi u Google tablici ↗</a>
 <span class="cnt" id="cnt"></span>
 </div>
 <div class="tbl"><table>
@@ -111,36 +111,23 @@ button.card{cursor:pointer}button.card:hover{border-color:var(--sky)}button.card
 <tbody id="tb"></tbody></table></div>
 
 <section class="adm">
-<h2>Učitavanje i izvoz</h2>
-<p class="hint">Registar se vodi ovdje: novi član, izmjene i ispis rade se izravno na ovoj stranici. Uvoz registar.json služi samo za početno punjenje – postojeći zapisi s istom šifrom bit će prepisani.</p>
-<div class="row2"><input type="file" id="imp" accept=".json,application/json"><button class="btn" id="csv">Preuzmi CSV</button><span class="hint" id="msg" style="margin:0"></span></div>
+<h2>Odakle su podaci</h2>
+<p class="hint">Registar se vodi u Google tablici „2026-2027_REGISTAR ČLANOVA” (listovi „Aktivni članovi” i „Ispisani i prazni”, ekipe u stupcu „Ekipa”). Promjene u tablici stižu ovamo automatski najkasnije za 10 minuta; ovdje se ništa ne uređuje.</p>
+<div class="row2"><button class="btn" id="csv">Preuzmi CSV</button><span class="hint" id="sync" style="margin:0"></span></div>
 </section>
 </div></main>
 
 <main class="band" id="deny" hidden><div class="wrap"><div class="deny">Registar članova dostupan je samo administratorima kluba.</div></div></main>
 
 <dialog id="dlg"><div class="dh"><div><h2 id="dn"></h2><span class="sub" id="ds"></span></div><button id="dx" aria-label="Zatvori">×</button></div>
-<div id="view"><dl id="dd"></dl><div class="row2" style="padding:0 22px 22px"><button class="btn pri" id="edit" type="button">Uredi</button><button class="btn" id="isp" type="button">Ispiši iz kluba</button><span class="hint" id="vmsg" style="margin:0"></span></div></div>
-<form id="ef" class="ef" hidden autocomplete="off">
-<label>Šifra *<input name="sifra" required inputmode="numeric"></label>
-<label>Status<select name="status"><option>aktivan</option><option>neaktivan</option></select></label>
-<label>Prezime *<input name="prezime" required></label><label>Ime *<input name="ime" required></label>
-<label>Datum rođenja<input name="datumRodjenja" placeholder="dd.mm.gggg."></label><label>OIB<input name="oib" inputmode="numeric" maxlength="11"></label>
-<label>Član od<input name="datumPristupanja" placeholder="dd.mm.gggg."></label><label>Ispisan/a<input name="datumPrestanka" placeholder="dd.mm.gggg."></label>
-<label>Kategorija<input name="kategorija" placeholder="redovni"></label><label>Mobitel klizačice<input name="mob"></label>
-<label class="full">E-mail klizačice<input name="email" type="email"></label>
-<label class="full">Adresa<input name="adresa"></label><label>Poštanski broj<input name="postanskiBroj"></label><label>Mjesto<input name="mjesto"></label>
-<label>Majka<input name="majka"></label><label>Mobitel majka<input name="majkaMob"></label><label class="full">E-mail majka<input name="majkaEmail" type="email"></label>
-<label>Otac<input name="otac"></label><label>Mobitel otac<input name="otacMob"></label><label class="full">E-mail otac<input name="otacEmail" type="email"></label>
-<fieldset class="full"><legend>Ekipe</legend><div class="cks" id="eks"></div></fieldset>
-<div class="full row2"><button class="btn pri" type="submit">Spremi</button><button class="btn" id="cancel" type="button">Odustani</button><span class="hint" id="emsg" style="margin:0"></span></div>
-</form></dialog>
+<div id="view"><dl id="dd"></dl></div>
+</dialog>
 
 <script type="module">
 import { firebaseConfig, ADMINI } from "./firebase-config.js";
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-import { getFirestore, collection, doc, getDoc, onSnapshot, writeBatch, setDoc } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+import { getFirestore, collection, doc, getDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 const TEAMS=["Seniorke","Juniorke","Mlađe juniorke","Kadetkinje A","Kadetkinje B","Kadetkinje C","Sinkro škola","Mixed age"];
 const $=id=>document.getElementById(id);
@@ -177,9 +164,14 @@ onAuthStateChanged(auth,async u=>{
   unsub=onSnapshot(collection(fs,"registar"),s=>{
     clearTimeout(t);
     rows=s.docs.map(d=>({id:d.id,...d.data()}));
-    st.textContent=rows.length?`Aktivnih članova: ${rows.filter(r=>(r.status||"aktivan")==="aktivan").length} (ukupno zapisa ${rows.length}).`:"Registar je prazan – učitajte registar.json na dnu stranice.";
+    st.textContent=rows.length?`Podaci iz Google tablice registra · ukupno zapisa ${rows.length} (aktivni i ispisani).`:"Registar je prazan – tablica još nije povezana.";
     render();dash();
   },e=>{clearTimeout(t);st.textContent="Registar nije moguće učitati ("+e.code+")."});
+  onSnapshot(doc(fs,"meta","registar"),m=>{
+    const d=m.exists()?m.data():null;
+    if(d&&d.tablica){$("otv").href=d.tablica;$("otv").hidden=false}
+    $("sync").textContent=d&&d.sinkronizirano?"Zadnje preuzimanje iz tablice: "+d.sinkronizirano.toDate().toLocaleString("hr-HR",{dateStyle:"short",timeStyle:"short"}):"Tablica još nije povezana.";
+  },()=>{});
 });
 
 function filtered(){
@@ -227,39 +219,10 @@ $("tb").onclick=e=>{
     +f("Adresa",esc([r.adresa,[r.postanskiBroj,r.mjesto].filter(Boolean).join(" ")].filter(Boolean).join(", ")))+f("Mobitel",tel(r.mob))+f("E-mail",mail(r.email))
     +(r.majka||r.majkaMob||r.majkaEmail?`<h3>Majka</h3>`+f("Ime i prezime",esc(r.majka))+f("Mobitel",tel(r.majkaMob))+f("E-mail",mail(r.majkaEmail)):"")
     +(r.otac||r.otacMob||r.otacEmail?`<h3>Otac</h3>`+f("Ime i prezime",esc(r.otac))+f("Mobitel",tel(r.otacMob))+f("E-mail",mail(r.otacEmail)):"");
-  cur=r.id;$("view").hidden=false;$("ef").hidden=true;$("vmsg").textContent="";$("isp").hidden=(r.status||"aktivan")!=="aktivan";
+  cur=r.id;
   $("dlg").showModal();
 };
 $("dx").onclick=()=>$("dlg").close();
-// ---- uređivanje ----
-$("eks").innerHTML=TEAMS.map(t=>`<label><input type="checkbox" value="${esc(t)}"> ${esc(t)}</label>`).join("");
-const EF=["sifra","status","prezime","ime","datumRodjenja","oib","datumPristupanja","datumPrestanka","kategorija","mob","email","adresa","postanskiBroj","mjesto","majka","majkaMob","majkaEmail","otac","otacMob","otacEmail"];
-function editForm(r){
-  const f=$("ef");EF.forEach(k=>f[k].value=r[k]??"");if(!r.status)f.status.value="aktivan";
-  f.sifra.readOnly=!!r.id;$("eks").querySelectorAll("input").forEach(i=>i.checked=(r.ekipe||[]).includes(i.value));
-  $("view").hidden=true;f.hidden=false;$("emsg").textContent="";
-}
-const todayHr=()=>{const d=new Date();return `${String(d.getDate()).padStart(2,"0")}.${String(d.getMonth()+1).padStart(2,"0")}.${d.getFullYear()}.`};
-$("edit").onclick=()=>{const r=rows.find(x=>x.id===cur);if(r)editForm(r)};
-$("cancel").onclick=()=>{if(cur){$("ef").hidden=true;$("view").hidden=false}else $("dlg").close()};
-$("nov").onclick=()=>{cur=null;$("dn").textContent="Novi član";$("ds").textContent="";editForm({status:"aktivan",kategorija:"redovni",datumPristupanja:todayHr()});$("dlg").showModal()};
-$("ef").onsubmit=async e=>{
-  e.preventDefault();const f=$("ef");const o={};EF.forEach(k=>o[k]=f[k].value.trim());
-  o.sifra=o.sifra.replace(/\D/g,"");if(!o.sifra){$("emsg").textContent="Upišite šifru.";return}
-  o.ekipe=[...$("eks").querySelectorAll("input:checked")].map(i=>i.value);
-  const id=cur||"k"+o.sifra.padStart(3,"0");
-  if(!cur&&rows.some(x=>x.id===id)){$("emsg").textContent="Član sa šifrom "+o.sifra+" već postoji.";return}
-  if(o.oib&&!/^\d{11}$/.test(o.oib)){$("emsg").textContent="OIB mora imati 11 znamenki.";return}
-  try{await setDoc(doc(fs,"registar",id),o,{merge:true});cur=id;$("emsg").textContent="Spremljeno.";
-    setTimeout(()=>{const r=rows.find(x=>x.id===id);if(r){$("tb").querySelector(`tr[data-id="${CSS.escape(id)}"]`)?.click()}},300)}
-  catch(err){$("emsg").textContent="Nije spremljeno ("+err.code+")."}
-};
-$("isp").onclick=async e=>{
-  const b=e.currentTarget;if(b.dataset.armed!=="1"){b.dataset.armed="1";b.textContent="Potvrdi ispis";setTimeout(()=>{b.dataset.armed="";b.textContent="Ispiši iz kluba"},4000);return}
-  try{await setDoc(doc(fs,"registar",cur),{status:"neaktivan",datumPrestanka:todayHr()},{merge:true});$("dlg").close()}
-  catch(err){$("vmsg").textContent="Nije spremljeno ("+err.code+")."}
-};
-
 // ---- pregled članstva ----
 const now=new Date(),Y=now.getFullYear(),SY=now.getMonth()>=8?Y:Y-1;
 const PER=[
@@ -295,23 +258,6 @@ $("fs").addEventListener("change",()=>{if(pf){pf="";render()}dash()});
 
 $("dlg").addEventListener("click",e=>{if(e.target===$("dlg"))$("dlg").close()});
 
-const FIELDS=["datumPrestanka","sifra","kategorija","status","prezime","ime","datumRodjenja","oib","datumPristupanja","adresa","postanskiBroj","mjesto","majka","majkaMob","majkaEmail","otac","otacMob","otacEmail","mob","email","ekipe"];
-$("imp").onchange=async e=>{
-  const f=e.target.files[0];if(!f)return;
-  try{
-    const arr=JSON.parse(await f.text());if(!Array.isArray(arr))throw new Error("datoteka nije popis");
-    let n=0,b=writeBatch(fs),k=0;
-    for(const r of arr){
-      if(!r.id||!r.prezime)continue;
-      const o={};for(const x of FIELDS)o[x]=x==="ekipe"?(Array.isArray(r.ekipe)?r.ekipe.map(String):[]):String(r[x]??"");
-      b.set(doc(fs,"registar",String(r.id)),o);n++;k++;
-      if(k===400){await b.commit();b=writeBatch(fs);k=0}
-    }
-    if(k)await b.commit();
-    $("msg").textContent=`Učitano ${n} članova.`;
-  }catch(err){$("msg").textContent="Učitavanje nije uspjelo: "+(err.code||err.message)}
-  e.target.value="";
-};
 $("csv").onclick=()=>{
   const q=s=>`"${String(s??"").replace(/"/g,'""')}"`;
   const H=["Šifra","Prezime","Ime","Ekipe","Datum rođenja","OIB","Član od","Adresa","Poštanski broj","Mjesto","Majka","Mobitel majka","E-mail majka","Otac","Mobitel otac","E-mail otac","Mobitel","E-mail"];

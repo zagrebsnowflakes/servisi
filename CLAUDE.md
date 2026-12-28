@@ -14,7 +14,7 @@ Vlasnik: Krešimir Vidović, tajnik kluba (kresimir.vidovic@ksk-zagrebacke-pahul
 - `public/index.html` – početna: samo logo (s ksk-zagrebacke-pahuljice.hr, na bijeloj podlozi), naslov „Klupski portal elektroničkih usluga”, boje kluba i prijava Google računom; nakon prijave pločice servisa.
 - `public/sponzori.html` – CRM sponzora (admin ili ovlast `crm:true`): status (Potencijalni → Kontaktiran → U pregovorima → Dogovoren / Odbijen / Na čekanju), iznos, kontakt, sljedeći korak s rokom, dnevnik razgovora, CSV.
 - `public/admin.html` – Korisnici i ovlasti (samo admin): e-mail, ime i rod za pozdrav, uloga (admin/korisnik), usluga CRM.
-- `public/registar.html` – Registar članova (samo administratori) – **glavna evidencija** (od 21.12.2026.): pretraga, filtri (ekipa, uzrast, aktivni/ispisani), novi član, uređivanje, ispis (status neaktivan + datum), uvoz registar.json za početno punjenje, CSV izvoz.
+- `public/registar.html` – Registar članova (samo administratori) – **glavna evidencija** (od 21.12.2026.): na vrhu „Pregled članstva” (aktivni, upisani i ispisani u kalendarskoj godini ili sezoni od 1.9., neto, broj po ekipama; klik na karticu filtrira popis – za ispisane trebaju u bazi biti i neaktivni zapisi s datumPrestanka), pretraga, filtri (ekipa, uzrast, aktivni/ispisani), novi član, uređivanje, ispis (status neaktivan + datum), uvoz registar.json za početno punjenje, CSV izvoz.
 - Skupština 18.12.2026. je završena; stranica `skupstina.html` uklonjena (kolekcije `clanovi` i `dol` ostale su u bazi).
 - `public/firebase-config.js` – firebaseConfig i `ADMINI` (mora odgovarati funkciji `ADMINI()` u `firestore.rules`).
 - `firestore.rules` – pristup samo računima iz kolekcije `ovlasti`.

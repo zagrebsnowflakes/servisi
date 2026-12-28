@@ -60,6 +60,19 @@ dl h3{grid-column:1/-1;font-family:Lexend;font-size:15px;margin:12px 0 0;color:v
 .adm{margin-top:28px;padding:18px;border:1px dashed var(--line);border-radius:14px;background:#fff}
 .adm h2{font-size:18px;margin-bottom:6px}.hint{color:var(--mut);font-size:14px;margin:0 0 12px}
 .row2{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.dash{margin-bottom:22px}
+.dhd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.dhd h2{font-size:20px}.dhd select{padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;font-size:15px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:820px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;text-align:left;display:flex;flex-direction:column;gap:2px}
+button.card{cursor:pointer}button.card:hover{border-color:var(--sky)}button.card[aria-pressed=true]{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue) inset}
+.card .k{font-size:13px;color:var(--mut);font-weight:600}.card .v{font-family:Lexend;font-size:clamp(28px,5vw,38px);font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.card .s{font-size:12.5px;color:var(--mut)}.card.up .v{color:#1f8a4c}.card.out .v{color:#c2410c}
+.tms{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tms button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font-size:13px;min-height:34px}.tms button b{font-variant-numeric:tabular-nums;margin-left:4px}
+.tms button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pfc{display:inline-flex;align-items:center;gap:6px;font-size:13px;background:var(--ice);border-radius:999px;padding:4px 6px 4px 12px}.pfc button{border:0;background:none;font-size:16px;width:26px;height:26px;line-height:1}
 .deny{padding:40px 20px;text-align:center;color:var(--mut);font-size:17px}
 </style></head><body>
 
@@ -74,11 +87,22 @@ dl h3{grid-column:1/-1;font-family:Lexend;font-size:15px;margin:12px 0 0;color:v
 </div></header>
 
 <main class="band" id="main" hidden><div class="wrap">
+<section class="dash" aria-label="Pregled članstva">
+<div class="dhd"><h2>Pregled članstva</h2><select id="per" aria-label="Razdoblje"></select></div>
+<div class="cards">
+<button class="card" id="cAkt" type="button"><span class="k">Aktivnih članova</span><span class="v" id="vAkt">–</span><span class="s" id="sAkt"></span></button>
+<button class="card up" id="cUp" type="button"><span class="k" id="kUp">Upisano</span><span class="v" id="vUp">–</span><span class="s" id="sUp"></span></button>
+<button class="card out" id="cIsp" type="button"><span class="k" id="kIsp">Ispisano</span><span class="v" id="vIsp">–</span><span class="s" id="sIsp"></span></button>
+<div class="card"><span class="k">Neto promjena</span><span class="v" id="vNet">–</span><span class="s" id="sNet"></span></div>
+</div>
+<div class="tms" id="tms"></div>
+</section>
 <div class="tools">
 <input type="search" id="q" placeholder="Traži: ime, prezime, OIB, roditelj, e-mail, mobitel…" autocomplete="off">
 <select id="fe"><option value="">Sve ekipe</option></select>
 <select id="fa"><option value="">Svi uzrasti</option><option value="1">Punoljetni</option><option value="0">Maloljetni</option></select>
 <select id="fs"><option value="aktivan">Aktivni</option><option value="neaktivan">Ispisani</option><option value="">Svi</option></select>
+<span class="pfc" id="pfc" hidden><span id="pft"></span><button type="button" id="pfx" aria-label="Ukloni filtar">×</button></span>
 <button class="btn pri" id="nov" type="button">+ Novi član</button>
 <span class="cnt" id="cnt"></span>
 </div>
@@ -125,13 +149,15 @@ const col=new Intl.Collator("hr",{sensitivity:"base",numeric:true});
 const norm=s=>String(s??"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/đ/g,"d");
 const st=$("st");
 const app=initializeApp(firebaseConfig), auth=getAuth(app), fs=getFirestore(app);
-let rows=[], sortK="prezime", sortD=1, unsub=null, cur=null;
+let rows=[], sortK="prezime", sortD=1, unsub=null, cur=null, pf="", fteam="";
 
 $("fe").innerHTML+=TEAMS.map(t=>`<option>${esc(t)}</option>`).join("");
 $("logout").onclick=()=>signOut(auth);
 
 // datum "dd.mm.gggg." -> Date
-const pd=s=>{const m=/^(\d{1,2})\.(\d{1,2})\.(\d{4})/.exec(s||"");return m?new Date(+m[3],+m[2]-1,+m[1]):null};
+const pd=s=>{const m=/(\d{1,2})\s*\.\s*(\d{1,2})\s*\.\s*(\d{4})/.exec(s||"");return m?new Date(+m[3],+m[2]-1,+m[1]):null};
+// zadnji datum u polju (npr. "19.09.2016. / ponovni upis 01.09.2024.")
+const pdLast=s=>{let d=null;for(const m of String(s||"").matchAll(/(\d{1,2})\s*\.\s*(\d{1,2})\s*\.\s*(\d{4})/g)){const x=new Date(+m[3],+m[2]-1,+m[1]);if(!d||x>d)d=x}return d};
 const age=s=>{const d=pd(s);if(!d)return null;const t=new Date();let a=t.getFullYear()-d.getFullYear();if(t<new Date(t.getFullYear(),d.getMonth(),d.getDate()))a--;return a};
 const tel=n=>n?`<a href="tel:${esc(String(n).replace(/[^\d+]/g,""))}">${esc(n)}</a>`:"";
 const mail=e=>e?`<a href="mailto:${esc(e)}">${esc(e)}</a>`:"";
@@ -152,14 +178,16 @@ onAuthStateChanged(auth,async u=>{
     clearTimeout(t);
     rows=s.docs.map(d=>({id:d.id,...d.data()}));
     st.textContent=rows.length?`Aktivnih članova: ${rows.filter(r=>(r.status||"aktivan")==="aktivan").length} (ukupno zapisa ${rows.length}).`:"Registar je prazan – učitajte registar.json na dnu stranice.";
-    render();
+    render();dash();
   },e=>{clearTimeout(t);st.textContent="Registar nije moguće učitati ("+e.code+")."});
 });
 
 function filtered(){
   const q=norm($("q").value.trim()),fe=$("fe").value,fa=$("fa").value;
   return rows.filter(r=>{
-    const fsv=$("fs").value; if(fsv&&(r.status||"aktivan")!==fsv)return false;
+    if(pf==="up"&&!inPer(pdLast(r.datumPristupanja)))return false;
+    if(pf==="isp"&&!((r.status||"aktivan")!=="aktivan"&&inPer(pdLast(r.datumPrestanka))))return false;
+    const fsv=pf?"":$("fs").value; if(fsv&&(r.status||"aktivan")!==fsv)return false;
     if(fe&&!(r.ekipe||[]).includes(fe))return false;
     if(fa){const a=age(r.datumRodjenja);if(a===null||(fa==="1")!==(a>=18))return false}
     if(!q)return true;
@@ -231,6 +259,39 @@ $("isp").onclick=async e=>{
   try{await setDoc(doc(fs,"registar",cur),{status:"neaktivan",datumPrestanka:todayHr()},{merge:true});$("dlg").close()}
   catch(err){$("vmsg").textContent="Nije spremljeno ("+err.code+")."}
 };
+
+// ---- pregled članstva ----
+const now=new Date(),Y=now.getFullYear(),SY=now.getMonth()>=8?Y:Y-1;
+const PER=[
+  {id:"g"+Y,t:`Kalendarska godina ${Y}.`,od:new Date(Y,0,1),do:new Date(Y+1,0,1),kr:`u ${Y}.`},
+  {id:"s"+SY,t:`Sezona ${SY}./${SY+1}. (od 1. 9.)`,od:new Date(SY,8,1),do:new Date(SY+1,8,1),kr:`u sezoni ${SY}./${String(SY+1).slice(2)}.`},
+  {id:"g"+(Y-1),t:`Kalendarska godina ${Y-1}.`,od:new Date(Y-1,0,1),do:new Date(Y,0,1),kr:`u ${Y-1}.`},
+  {id:"s"+(SY-1),t:`Sezona ${SY-1}./${SY}.`,od:new Date(SY-1,8,1),do:new Date(SY,8,1),kr:`u sezoni ${SY-1}./${String(SY).slice(2)}.`}];
+let per=PER[0];
+try{const v=localStorage.getItem("registar.per");if(v)per=PER.find(p=>p.id===v)||per}catch(e){}
+$("per").innerHTML=PER.map(p=>`<option value="${p.id}"${p===per?" selected":""}>${esc(p.t)}</option>`).join("");
+$("per").onchange=()=>{per=PER.find(p=>p.id===$("per").value)||PER[0];try{localStorage.setItem("registar.per",per.id)}catch(e){};dash();render()};
+const inPer=d=>!!d&&d>=per.od&&d<per.do;
+function dash(){
+  const akt=rows.filter(r=>(r.status||"aktivan")==="aktivan");
+  const odr=akt.filter(r=>{const a=age(r.datumRodjenja);return a!==null&&a>=18}).length;
+  const up=rows.filter(r=>inPer(pdLast(r.datumPristupanja)));
+  const isp=rows.filter(r=>(r.status||"aktivan")!=="aktivan"&&inPer(pdLast(r.datumPrestanka)));
+  const upOst=up.filter(r=>(r.status||"aktivan")==="aktivan").length;
+  $("vAkt").textContent=akt.length;$("sAkt").textContent=`punoljetnih ${odr}, maloljetnih ${akt.length-odr}`;
+  $("kUp").textContent="Upisano "+per.kr;$("vUp").textContent=up.length;$("sUp").textContent=up.length?`od toga još aktivno ${upOst}`:"";
+  $("kIsp").textContent="Ispisano "+per.kr;$("vIsp").textContent=isp.length;$("sIsp").textContent="";
+  const n=up.length-isp.length;$("vNet").textContent=(n>0?"+":n<0?"−":"")+Math.abs(n);$("sNet").textContent="upisani minus ispisani";
+  $("tms").innerHTML=TEAMS.map(t=>`<button type="button" data-t="${esc(t)}" aria-pressed="${fteam===t}">${esc(t)}<b>${akt.filter(r=>(r.ekipe||[]).includes(t)).length}</b></button>`).join("")
+    +((n=>n?`<button type="button" data-t="" disabled>bez ekipe<b>${n}</b></button>`:"")(akt.filter(r=>!(r.ekipe||[]).length).length));
+  $("cAkt").setAttribute("aria-pressed",!pf&&$("fs").value==="aktivan");$("cUp").setAttribute("aria-pressed",pf==="up");$("cIsp").setAttribute("aria-pressed",pf==="isp");
+  $("pfc").hidden=!pf;$("pft").textContent=pf==="up"?"Upisani "+per.kr:pf==="isp"?"Ispisani "+per.kr:"";
+}
+const setPf=v=>{pf=v;if(!v)$("fs").value="aktivan";dash();render()};
+$("cAkt").onclick=()=>setPf("");$("cUp").onclick=()=>setPf(pf==="up"?"":"up");$("cIsp").onclick=()=>setPf(pf==="isp"?"":"isp");$("pfx").onclick=()=>setPf("");
+$("tms").onclick=e=>{const b=e.target.closest("button[data-t]");if(!b||!b.dataset.t)return;fteam=fteam===b.dataset.t?"":b.dataset.t;$("fe").value=fteam;dash();render()};
+$("fe").addEventListener("change",()=>{fteam=$("fe").value;dash()});
+$("fs").addEventListener("change",()=>{if(pf){pf="";render()}dash()});
 
 $("dlg").addEventListener("click",e=>{if(e.target===$("dlg"))$("dlg").close()});
 
